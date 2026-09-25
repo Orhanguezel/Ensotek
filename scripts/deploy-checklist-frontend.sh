@@ -6,6 +6,7 @@ case "$site" in kompozit) port=3020; service=kompozit-frontend;; kuhlturm) port=
 app_dir="/var/www/Ensotek/$site/frontend"
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 candidate="$app_dir/.next/standalone.checklist-$stamp"
+# Held only until the health check passes; deleted on success (git is the history).
 backup="$app_dir/.next/standalone.before-checklist-$stamp"
 archive="/tmp/ensotek-$site-checklist-release.tgz"
 mkdir -p "$candidate"
@@ -49,4 +50,5 @@ for attempt in 1 2 3 4 5; do
   sleep 1
 done
 if test "$ok" != true; then rollback; fi
-printf 'DEPLOYED %s backup=%s\n' "$site" "$backup"
+rm -rf "$backup" "$archive"
+printf 'DEPLOYED %s\n' "$site"

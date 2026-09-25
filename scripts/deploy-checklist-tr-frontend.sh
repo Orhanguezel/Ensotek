@@ -3,6 +3,7 @@ set -euo pipefail
 app_dir=/var/www/Ensotek/ensotek_com_tr/frontend
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 candidate="$app_dir/.next.checklist-$stamp"
+# Held only until the health check passes; deleted on success (git is the history).
 backup="$app_dir/.next.before-checklist-$stamp"
 mkdir -p "$candidate"
 tar --no-same-owner -xzf /tmp/ensotek-tr-checklist-release.tgz -C "$candidate"
@@ -24,4 +25,5 @@ for attempt in 1 2 3 4 5; do
   sleep 1
 done
 if test "$ok" != true; then rollback; fi
-printf 'DEPLOYED ensotek_com_tr backup=%s\n' "$backup"
+rm -rf "$backup" /tmp/ensotek-tr-checklist-release.tgz
+printf 'DEPLOYED ensotek_com_tr\n'
