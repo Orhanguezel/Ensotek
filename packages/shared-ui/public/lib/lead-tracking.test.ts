@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'bun:test';
-import { clearLeadAttribution, getLeadAttribution, setLeadAnalyticsContext, trackSavedLead, withLeadAttribution } from './lead-tracking';
+import { clearLeadAttribution, emitLeadEvent, getLeadAttribution, setLeadAnalyticsContext, trackSavedLead, withLeadAttribution } from './lead-tracking';
 let events: unknown[][];
 beforeEach(() => {
   events = [];
@@ -13,6 +13,21 @@ beforeEach(() => {
   setLeadAnalyticsContext();
 });
 describe('saved lead and consent contract', () => {
+  it('routes consented Ads events and deduplicates saved leads without sending PII', () => {
+    setLeadAnalyticsContext({ measurementId: 'G-TEST123', locale: 'tr', adsConversions: { generate_lead: 'AW-123/lead', click_phone: 'AW-123/phone' } });
+    trackSavedLead('/offers', 400, { id: 'failed-ads' });
+    trackSavedLead('/offers', 201, { id: 'ads-test', is_test: true });
+    trackSavedLead('/offers', 201, { id: 'ads-saved', email: 'private@example.com' });
+    trackSavedLead('/offers', 201, { id: 'ads-saved' });
+    expect(events).toHaveLength(2);
+    expect(events[1]).toEqual(['event', 'conversion', { send_to: 'AW-123/lead', transaction_id: 'offers:ads-saved' }]);
+    expect(JSON.stringify(events)).not.toContain('private@example.com');
+    emitLeadEvent('click_phone');
+    expect(events.at(-1)).toEqual(['event', 'conversion', { send_to: 'AW-123/phone' }]);
+    setLeadAnalyticsContext({ measurementId: 'G-TEST123', locale: 'tr' });
+    emitLeadEvent('click_phone');
+    expect(events.filter(e => e[1] === 'conversion')).toHaveLength(2);
+  });
   it('does not store attribution or emit events before consent', () => {
     expect(getLeadAttribution()).toBeUndefined();
     trackSavedLead('/contacts', 201, { id: 'before-consent' });

@@ -1,7 +1,8 @@
 /** Consent-gated events. Never include form contents or contact details in analytics. */
 import type { AxiosInstance } from 'axios';
 
-type Context = { measurementId: string; locale: string };
+export type AdsConversions = Partial<Record<'generate_lead' | 'click_phone' | 'click_whatsapp', string>>;
+type Context = { measurementId: string; locale: string; adsConversions?: AdsConversions };
 let context: Context | undefined;
 const sent = new Set<string>();
 const installed = new WeakSet<object>();
@@ -31,12 +32,16 @@ export function getLeadAttribution(): Attribution | undefined {
   return value;
 }
 export function clearLeadAttribution() { try { sessionStorage.removeItem(ATTR_KEY); } catch { /* Optional storage. */ } }
-export function emitLeadEvent(name: 'generate_lead' | 'click_phone' | 'click_whatsapp' | 'click_email' | 'file_download', params: Record<string, string> = {}) {
+export function emitLeadEvent(name: 'generate_lead' | 'click_phone' | 'click_whatsapp' | 'click_email' | 'file_download', params: Record<string, string> = {}, transactionId?: string) {
   if (!context || typeof window === 'undefined') return;
   const target = window as Window & { dataLayer?: unknown[] };
   target.dataLayer ??= [];
   function gtag(..._args: unknown[]) { target.dataLayer!.push(arguments); }
   gtag('event', name, { ...params, send_to: context.measurementId, language: context.locale, page_path: location.pathname });
+  const destination = context.adsConversions?.[name as keyof AdsConversions];
+  if (destination && /^AW-\d+\/[A-Za-z0-9_-]+$/.test(destination)) {
+    gtag('event', 'conversion', { send_to: destination, ...(transactionId ? { transaction_id: transactionId } : {}) });
+  }
 }
 function formKind(url: string) { return /\/(contacts|offers)\/?(?:\?|$)/.exec(url)?.[1] as 'contacts' | 'offers' | undefined; }
 export function withLeadAttribution(url: string, body: any) {
@@ -56,7 +61,7 @@ export function trackSavedLead(url: string, status: number, row: any, requestBod
   const key = `${kind}:${row.id}`;
   if (sent.has(key)) return;
   sent.add(key);
-  emitLeadEvent('generate_lead', { form_name: kind === 'offers' ? 'quote_request' : 'contact_request' });
+  emitLeadEvent('generate_lead', { form_name: kind === 'offers' ? 'quote_request' : 'contact_request' }, key);
 }
 export function installLeadTracking(api: AxiosInstance) {
   if (installed.has(api)) return;
