@@ -255,6 +255,24 @@ function parseJsonRecord(v: unknown): Record<string, unknown> | null {
   }
 }
 
+/**
+ * form_data.attachments → "📎 Ekler" satirlari. Bildirimde yoksa ekler admin'e
+ * hic ulasmiyor sayilir (2026-10-15: STL dosyasi geldigi halde gorulmedi).
+ */
+function formatAttachmentLines(rawFormData: unknown): string {
+  const fd = parseJsonRecord(rawFormData);
+  const list = Array.isArray(fd?.attachments) ? (fd!.attachments as unknown[]) : [];
+  const lines = list
+    .map((a) => {
+      const r = (a && typeof a === 'object' ? a : {}) as Record<string, unknown>;
+      const name = pickFirstString(r.name, r.path) ?? 'dosya';
+      const url = pickFirstString(r.url);
+      return url ? `- ${name}: ${url}` : `- ${name}`;
+    })
+    .filter(Boolean);
+  return lines.length ? `📎 Ekler (${lines.length}):\n${lines.join('\n')}` : '';
+}
+
 function pickFirstString(...vals: unknown[]): string | null {
   for (const v of vals) {
     if (typeof v === 'string' && v.trim()) return v.trim();
@@ -789,7 +807,9 @@ Teklif ID: ${offer.id}`;
         company_name: offer.company_name ?? '',
         subject: offer.subject ?? '',
         product_service: offer.subject ?? '',
-        message: offer.message ?? '',
+        message: [offer.message ?? '', formatAttachmentLines(offer.form_data)]
+          .filter(Boolean)
+          .join('\n\n'),
         offer_id: offer.id,
         offer_no: offer.offer_no ?? '',
         created_at: offer.created_at,
