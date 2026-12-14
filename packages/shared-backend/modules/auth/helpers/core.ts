@@ -93,11 +93,8 @@ export async function issueTokens(app: FastifyInstance, u: UserRow, role: Role) 
 /* -------------------- Password -------------------- */
 
 export async function verifyPasswordSmart(storedHash: string, plain: string): Promise<boolean> {
-  const allowTemp = env.ALLOW_TEMP_LOGIN === '1';
-  if (allowTemp && storedHash.includes('temporary.hash.needs.reset')) {
-    const expected = env.TEMP_PASSWORD || 'admin123';
-    return plain === expected;
-  }
+  // Uninitialized seed accounts must be reset before they can authenticate.
+  if (storedHash.includes('temporary.hash.needs.reset')) return false;
 
   if (storedHash.startsWith('$2a$') || storedHash.startsWith('$2b$') || storedHash.startsWith('$2y$')) {
     return bcrypt.compare(plain, storedHash);
