@@ -3,6 +3,7 @@ import { handleRouteError, sendNotFound } from '../_shared';
 import { createSchema, listQuerySchema, reorderSchema, updateSchema } from './validation';
 import {
   repoCreateCustomPage,
+  repoCustomPageExists,
   repoDeleteCustomPage,
   repoGetCustomPageById,
   repoListCustomPages,
@@ -70,8 +71,7 @@ export async function adminUpdatePage(req: FastifyRequest, reply: FastifyReply) 
   try {
     const { id } = req.params as { id: string };
     const data = updateSchema.parse(req.body ?? {});
-    const existing = await repoGetCustomPageById(id, data.locale);
-    if (!existing) return sendNotFound(reply);
+    if (!(await repoCustomPageExists(id))) return sendNotFound(reply);
     await repoUpdateCustomPage(id, data);
     return reply.send(normalizePage(await repoGetCustomPageById(id, data.locale)));
   } catch (e) {
@@ -82,8 +82,7 @@ export async function adminUpdatePage(req: FastifyRequest, reply: FastifyReply) 
 export async function adminDeletePage(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    const existing = await repoGetCustomPageById(id, 'tr');
-    if (!existing) return sendNotFound(reply);
+    if (!(await repoCustomPageExists(id))) return sendNotFound(reply);
     await repoDeleteCustomPage(id);
     return reply.send({ ok: true });
   } catch (e) {

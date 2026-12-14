@@ -70,7 +70,8 @@ export async function getAppLocales(_locale?: string | null): Promise<string[]> 
 
 export async function getDefaultLocale(_locale?: string | null): Promise<string> {
   const raw = await getGlobalSettingValue('default_locale');
-  const s = normalizeLooseLocale(raw);
+  const unwrapped = typeof raw === 'string' ? raw.trim().replace(/^["']+|["']+$/g, '') : raw;
+  const s = normalizeLooseLocale(unwrapped);
   return s || 'tr';
 }
 

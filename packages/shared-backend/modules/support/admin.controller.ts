@@ -12,6 +12,7 @@ import {
   repoCreateFaq,
   repoDeleteFaq,
   repoDeleteTicket,
+  repoFaqExists,
   repoGetFaqById,
   repoGetTicketById,
   repoListFaqs,
@@ -56,8 +57,7 @@ export async function adminUpdateFaq(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
     const data = faqUpdateSchema.parse(req.body ?? {});
-    const existing = await repoGetFaqById(id, data.locale);
-    if (!existing) return sendNotFound(reply);
+    if (!(await repoFaqExists(id))) return sendNotFound(reply);
     await repoUpdateFaq(id, data);
     return reply.send(await repoGetFaqById(id, data.locale));
   } catch (e) {
@@ -68,7 +68,7 @@ export async function adminUpdateFaq(req: FastifyRequest, reply: FastifyReply) {
 export async function adminDeleteFaq(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    if (!(await repoGetFaqById(id, 'tr'))) return sendNotFound(reply);
+    if (!(await repoFaqExists(id))) return sendNotFound(reply);
     await repoDeleteFaq(id);
     return reply.send({ ok: true });
   } catch (e) {

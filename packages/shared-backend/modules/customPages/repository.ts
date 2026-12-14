@@ -203,6 +203,11 @@ export async function repoUpdateCustomPage(id: string, data: UpdateCustomPageInp
   }
 }
 
+export async function repoCustomPageExists(id: string): Promise<boolean> {
+  const [row] = await db.select({ id: customPages.id }).from(customPages).where(eq(customPages.id, id)).limit(1);
+  return Boolean(row);
+}
+
 export async function repoDeleteCustomPage(id: string) {
   await db.delete(customPages).where(eq(customPages.id, id));
 }
