@@ -19,7 +19,16 @@ const signMultipart = mock(async (_req: FastifyRequest, reply: FastifyReply) => 
   return reply.code(200).send({ ok: true, handler: "signMultipart" });
 });
 
+const publicFormUpload = mock(async (_req: FastifyRequest, reply: FastifyReply) => {
+  return reply.code(201).send({ ok: true, handler: "publicFormUpload" });
+});
+
+const legacyPublicFormUpload = mock(async (_req: FastifyRequest, reply: FastifyReply) => {
+  return reply.code(201).send({ ok: true, handler: "legacyPublicFormUpload" });
+});
+
 mock.module("../../plugins/sentry", () => ({ setSentryUserContext: mock() }));
+mock.module("./public-upload", () => ({ publicFormUpload, legacyPublicFormUpload }));
 mock.module("./controller", () => ({
   publicServe,
   uploadToBucket,
@@ -49,6 +58,8 @@ const writeEndpoints = [
 ] as const;
 
 function expectNoControllersCalled() {
+  expect(publicFormUpload).not.toHaveBeenCalled();
+  expect(legacyPublicFormUpload).not.toHaveBeenCalled();
   expect(publicServe).not.toHaveBeenCalled();
   expect(uploadToBucket).not.toHaveBeenCalled();
   expect(signPut).not.toHaveBeenCalled();
@@ -87,6 +98,8 @@ describe("storage router auth regression", () => {
     uploadToBucket.mockClear();
     signPut.mockClear();
     signMultipart.mockClear();
+    publicFormUpload.mockClear();
+    legacyPublicFormUpload.mockClear();
   });
 
   afterAll(async () => {
@@ -168,4 +181,59 @@ describe("storage router auth regression", () => {
       }
     });
   }
+  it("routes unauthenticated form attachments to the limited public uploader", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/public-uploads/quote-requests",
+      payload: { filename: "drawing.pdf" },
+    });
+
+    expect(res.statusCode).toBe(201);
+    expect(res.json()).toEqual({ ok: true, handler: "publicFormUpload" });
+    expect(publicFormUpload).toHaveBeenCalledTimes(1);
+    expect(uploadToBucket).not.toHaveBeenCalled();
+    expect(legacyPublicFormUpload).not.toHaveBeenCalled();
+  });
+
+  it("sends the old unauthenticated quote-request upload shape to the limited uploader, never the general one", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/uploads/upload?path=quote-requests/1765700000000-drawing.pdf&upsert=1",
+      payload: { filename: "drawing.pdf" },
+    });
+
+    expect(res.statusCode).toBe(201);
+    expect(res.json()).toEqual({ ok: true, handler: "legacyPublicFormUpload" });
+    expect(legacyPublicFormUpload).toHaveBeenCalledTimes(1);
+    expect(uploadToBucket).not.toHaveBeenCalled();
+    expect(publicFormUpload).not.toHaveBeenCalled();
+  });
+
+  for (const url of [
+    "/storage/uploads/upload",
+    "/storage/uploads/upload?path=products/logo.png",
+    "/storage/uploads/upload?path=quote-requests/../products/logo.png",
+    "/storage/uploads/upload?path=quote-requests/nested/logo.png",
+    "/storage/media/upload?path=quote-requests/drawing.pdf",
+  ]) {
+    it(`keeps ${url} session-gated for anything outside the old quote-request shape`, async () => {
+      const res = await app.inject({ method: "POST", url, payload: { filename: "x.png" } });
+
+      expect(res.statusCode).toBe(401);
+      expectNoControllersCalled();
+    });
+  }
+
+  it("uses the general uploader for an authenticated request with the old quote-request shape", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/uploads/upload?path=quote-requests/drawing.pdf",
+      headers: { authorization: `Bearer ${validAccessToken}` },
+      payload: { filename: "drawing.pdf" },
+    });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ ok: true, handler: "uploadToBucket" });
+    expect(legacyPublicFormUpload).not.toHaveBeenCalled();
+  });
 });
