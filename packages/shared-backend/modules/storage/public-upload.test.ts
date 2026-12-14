@@ -5,9 +5,15 @@ import multipart from "@fastify/multipart";
 import { createPublicFormUploadHandler, type PublicUploadDeps } from "./public-upload.handler";
 import {
   checkPublicUploadFile,
+  clientKeyOf,
   createUploadRateLimiter,
+  enabledPublicUploadForms,
+  hasEnoughDiskSpace,
   isLegacyPublicFormUpload,
+  rateKeyOfAddress,
 } from "./public-upload.policy";
+
+const GB = 1024 * 1024 * 1024;
 
 const PDF = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(32)]);
@@ -47,6 +53,8 @@ function makeDeps(overrides: Partial<PublicUploadDeps> = {}) {
     limiter: createUploadRateLimiter({ perIp: { max: 100, windowMs: 60_000 }, global: { max: 1000, windowMs: 60_000 } }),
     newId: () => `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`,
     maxBytes: 1024,
+    isFormEnabled: mock((form: string) => form === "quote-requests"),
+    diskSpace: mock(async () => ({ free: 30 * GB, total: 48 * GB })),
     ...overrides,
   };
   return deps as unknown as PublicUploadDeps & typeof deps;
@@ -56,7 +64,7 @@ async function buildApp(deps: PublicUploadDeps) {
   const app = Fastify({ logger: false });
   await app.register(multipart, { limits: { fileSize: 20 * 1024 * 1024 } });
   app.post("/storage/public-uploads/:form", createPublicFormUploadHandler(deps));
-  app.post("/storage/:bucket/upload", createPublicFormUploadHandler(deps, "quote-requests"));
+  app.post("/storage/:bucket/upload", createPublicFormUploadHandler(deps, "quote-requests", { skipRejectedFiles: true }));
   await app.ready();
   return app;
 }
@@ -211,6 +219,45 @@ describe("public form attachment upload", () => {
     expect(deps.cleanup).toHaveBeenCalledTimes(1);
   });
 
+  it("treats a form that is not enabled on this site as unknown", async () => {
+    deps.isFormEnabled.mockImplementation(() => false);
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/public-uploads/quote-requests",
+      ...multipartBody("a.pdf", "application/pdf", PDF),
+    });
+
+    expect(res.statusCode).toBe(404);
+    expect(deps.getConfig).not.toHaveBeenCalled();
+    expect(deps.upload).not.toHaveBeenCalled();
+  });
+
+  it("refuses to write when the disk is below the free-space floor or unreadable", async () => {
+    for (const space of [{ free: 3 * GB, total: 48 * GB }, null]) {
+      deps.diskSpace.mockImplementation((async () => space) as never);
+      const res = await app.inject({
+        method: "POST",
+        url: "/storage/public-uploads/quote-requests",
+        ...multipartBody("a.pdf", "application/pdf", PDF),
+      });
+      expect(res.statusCode).toBe(507);
+    }
+    expect(deps.upload).not.toHaveBeenCalled();
+  });
+
+  it("skips a rejected file on the transition alias so the old form still sends the offer", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/uploads/upload?path=quote-requests/notes.txt&upsert=1",
+      ...multipartBody("notes.txt", "text/plain", Buffer.from("hello")),
+    });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toMatchObject({ skipped: true, url: null, error: { code: "extension_not_allowed" } });
+    expect(deps.upload).not.toHaveBeenCalled();
+    expect(deps.insert).not.toHaveBeenCalled();
+  });
+
   it("returns 501 when storage is not configured", async () => {
     deps.getConfig.mockImplementation((async () => null) as never);
     const res = await app.inject({
@@ -270,6 +317,49 @@ describe("public form upload rate limit", () => {
     await app.close();
   });
 
+  it("stops writing once the hourly byte budget is used up", async () => {
+    const deps = makeDeps({
+      limiter: createUploadRateLimiter({
+        perIp: { max: 100, windowMs: 60_000 },
+        global: { max: 100, windowMs: 60_000 },
+        globalBytes: { max: PDF.length * 2, windowMs: 60_000 },
+      }),
+    });
+    const app = await buildApp(deps);
+    const send = () =>
+      app.inject({ method: "POST", url: "/storage/public-uploads/quote-requests", ...multipartBody("a.pdf", "application/pdf", PDF) });
+
+    expect((await send()).statusCode).toBe(201);
+    expect((await send()).statusCode).toBe(201);
+    const capped = await send();
+    expect(capped.statusCode).toBe(429);
+    expect(capped.json().error.code).toBe("upload_capacity_reached");
+    expect(deps.upload).toHaveBeenCalledTimes(2);
+    await app.close();
+  });
+
+  it("groups IPv6 clients by /64 so one machine cannot rotate addresses", async () => {
+    const deps = makeDeps({
+      limiter: createUploadRateLimiter({ perIp: { max: 1, windowMs: 60_000 }, global: { max: 100, windowMs: 60_000 } }),
+    });
+    const app = await buildApp(deps);
+    const send = (ip: string) => {
+      const b = multipartBody("a.png", "image/png", PNG);
+      return app.inject({
+        method: "POST",
+        url: "/storage/public-uploads/quote-requests",
+        remoteAddress: "127.0.0.1",
+        payload: b.payload,
+        headers: { ...b.headers, "x-real-ip": ip },
+      });
+    };
+
+    expect((await send("2001:db8:1:2::1")).statusCode).toBe(201);
+    expect((await send("2001:db8:1:2:ffff:ffff:ffff:fffe")).statusCode).toBe(429);
+    expect((await send("2001:db8:1:3::1")).statusCode).toBe(201);
+    await app.close();
+  });
+
   it("applies the global cap across clients and resets after the window", () => {
     let t = 0;
     const limiter = createUploadRateLimiter(
@@ -295,7 +385,34 @@ describe("public upload policy", () => {
     expect(checkPublicUploadFile("a.igs", "", Buffer.from("START"))).toEqual({ ok: true, ext: "iges", mime: "model/iges" });
   });
 
+  it("opens forms only through PUBLIC_UPLOAD_FORMS and ignores unknown names", () => {
+    expect([...enabledPublicUploadForms(undefined)]).toEqual([]);
+    expect([...enabledPublicUploadForms("")]).toEqual([]);
+    expect([...enabledPublicUploadForms(" quote-requests , products,__proto__")]).toEqual(["quote-requests"]);
+  });
+
+  it("keys IPv4 as is and IPv6 by its /64 prefix", () => {
+    expect(rateKeyOfAddress("203.0.113.5")).toBe("203.0.113.5");
+    expect(rateKeyOfAddress("::ffff:203.0.113.5")).toBe("203.0.113.5");
+    expect(rateKeyOfAddress("2001:DB8:0001:0002:aaaa::1")).toBe("2001:db8:1:2::/64");
+    expect(rateKeyOfAddress("2001:db8::1")).toBe("2001:db8:0:0::/64");
+    expect(rateKeyOfAddress("[2001:db8:1:2::9]")).toBe("2001:db8:1:2::/64");
+    expect(rateKeyOfAddress("fe80::1%eth0")).toBe("fe80:0:0:0::/64");
+    const req = { socket: { remoteAddress: "2001:db8:5:6::7" }, headers: {} } as never;
+    expect(clientKeyOf(req)).toBe("2001:db8:5:6::/64");
+  });
+
+  it("does not fail open on an unknown disk size", () => {
+    expect(hasEnoughDiskSpace({ free: 30 * GB, total: 48 * GB }, 1024)).toBe(true);
+    expect(hasEnoughDiskSpace({ free: 4 * GB, total: 48 * GB }, 1024)).toBe(false);
+    expect(hasEnoughDiskSpace({ free: 2.5 * GB, total: 10 * GB }, GB)).toBe(false);
+    expect(hasEnoughDiskSpace(null, 1)).toBe(false);
+    expect(hasEnoughDiskSpace({ free: 1, total: 0 }, 1)).toBe(false);
+  });
+
   it("matches only the old quote-request upload shape for the transition alias", () => {
+    const saved = process.env.PUBLIC_UPLOAD_FORMS;
+    process.env.PUBLIC_UPLOAD_FORMS = "quote-requests";
     const req = (bucket: string, path?: string) =>
       ({ params: { bucket }, query: path === undefined ? {} : { path } }) as never;
     expect(isLegacyPublicFormUpload(req("uploads", "quote-requests/1765-a.pdf"))).toBe(true);
@@ -304,5 +421,9 @@ describe("public upload policy", () => {
     expect(isLegacyPublicFormUpload(req("uploads", "products/a.png"))).toBe(false);
     expect(isLegacyPublicFormUpload(req("uploads"))).toBe(false);
     expect(isLegacyPublicFormUpload(req("media", "quote-requests/a.pdf"))).toBe(false);
+    process.env.PUBLIC_UPLOAD_FORMS = "";
+    expect(isLegacyPublicFormUpload(req("uploads", "quote-requests/1765-a.pdf"))).toBe(false);
+    if (saved === undefined) delete process.env.PUBLIC_UPLOAD_FORMS;
+    else process.env.PUBLIC_UPLOAD_FORMS = saved;
   });
 });

@@ -7,8 +7,11 @@
 // bir dar kapi vardir: POST /storage/public-uploads/:form
 //   - yalniz izinli form -> sabit bucket/klasor (istemci yol secemez),
 //   - uzanti + MIME + icerik imzasi izin listesi (HTML/SVG/script yok),
-//   - boyut siniri, IP basina ve toplam hiz siniri,
+//   - boyut siniri, IP basina (IPv6'da /64) ve toplam hiz siniri,
+//   - saatlik toplam bayt butcesi ve diskte asgari bos alan esigi,
 //   - tahmin edilemez ad (UUID), ustune yazma yok, listeleme yok.
+// Formlar site bazinda acilir: PUBLIC_UPLOAD_FORMS (virgulle ayrilmis) bos ise
+// hicbir form acik degildir (varsayilan kapali).
 // =============================================================
 import type { FastifyRequest } from "fastify";
 
@@ -23,6 +26,23 @@ export type PublicUploadTarget = { bucket: string; folder: string };
 export const PUBLIC_UPLOAD_TARGETS: Readonly<Record<string, PublicUploadTarget>> = Object.freeze({
   "quote-requests": { bucket: "uploads", folder: "quote-requests" },
 });
+
+/**
+ * Bu kurulumda acik formlar: `PUBLIC_UPLOAD_FORMS` (or. `quote-requests`).
+ * Bos ya da tanimsizsa hicbiri acik degildir. Listede olmayan ad yok sayilir.
+ */
+export function enabledPublicUploadForms(raw: string | undefined = process.env.PUBLIC_UPLOAD_FORMS): Set<string> {
+  return new Set(
+    String(raw ?? "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => Object.prototype.hasOwnProperty.call(PUBLIC_UPLOAD_TARGETS, s)),
+  );
+}
+
+export function isPublicUploadFormEnabled(form: string): boolean {
+  return enabledPublicUploadForms().has(form);
+}
 
 export function resolvePublicUploadTarget(form: unknown): PublicUploadTarget | null {
   if (typeof form !== "string") return null;
@@ -41,7 +61,26 @@ export const PUBLIC_UPLOAD_RATE = Object.freeze({
   perIp: { max: 10, windowMs: 10 * 60 * 1000 },
   /** Tum istemciler toplam: saatte en fazla 200 dosya (disk doldurma freni). */
   global: { max: 200, windowMs: 60 * 60 * 1000 },
+  /** Tum istemciler toplam: saatte en fazla 250 MB yazim. */
+  globalBytes: { max: 250 * 1024 * 1024, windowMs: 60 * 60 * 1000 },
 });
+
+/**
+ * Yerel diske yazmadan once istenen asgari bos alan: 2 GB ya da diskin %10'u
+ * (hangisi buyukse). Altinda yukleme 507 ile reddedilir.
+ */
+export const PUBLIC_UPLOAD_MIN_FREE = Object.freeze({ bytes: 2 * 1024 * 1024 * 1024, ratio: 0.1 });
+
+export type DiskSpace = { free: number; total: number };
+
+export function hasEnoughDiskSpace(
+  space: DiskSpace | null,
+  incoming: number,
+  min: { bytes: number; ratio: number } = PUBLIC_UPLOAD_MIN_FREE,
+): boolean {
+  if (!space || !Number.isFinite(space.free) || !Number.isFinite(space.total) || space.total <= 0) return false;
+  return space.free - incoming >= Math.max(min.bytes, space.total * min.ratio);
+}
 
 /* ------------------------------ dosya turleri ------------------------------ */
 
@@ -155,6 +194,27 @@ const firstHeader = (v: string | string[] | undefined) =>
   (Array.isArray(v) ? v[0] : v)?.trim() || "";
 
 /**
+ * IPv6 adresini /64 onekine indirger (tek bir istemci genellikle bir /64'un
+ * tamamini kullanabilir). IPv4 ve IPv4-mapped adresler IPv4 olarak doner.
+ */
+export function rateKeyOfAddress(address: string): string {
+  const a = address.trim().toLowerCase().replace(/^\[|\]$/g, "").replace(/%.*$/, "");
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(a);
+  if (mapped) return mapped[1];
+  if (!a.includes(":")) return a || "unknown";
+  const [head, tail = ""] = a.split("::");
+  const left = head ? head.split(":") : [];
+  const right = a.includes("::") && tail ? tail.split(":") : [];
+  // Gomulu IPv4 son iki grubu kaplar; /64 icin yalniz ilk dort grup gerekir.
+  const rightCount = right.reduce((n, g) => n + (g.includes(".") ? 2 : 1), 0);
+  const groups = a.includes("::")
+    ? [...left, ...Array(Math.max(0, 8 - left.length - rightCount)).fill("0"), ...right]
+    : left;
+  if (groups.length < 4 || groups.slice(0, 4).some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return a;
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
+/**
  * Hiz siniri anahtari. Site backend'leri trustProxy kullanmaz; nginx
  * `X-Real-IP $remote_addr` basligini yazar. Basliga yalniz istek yerel
  * vekilden (loopback) geldiyse guvenilir; dogrudan gelen istekte socket adresi.
@@ -163,12 +223,12 @@ export function clientKeyOf(req: FastifyRequest): string {
   const peer = String(req.socket?.remoteAddress || req.ip || "").trim();
   if (LOOPBACK.has(peer)) {
     const real = firstHeader(req.headers["x-real-ip"]);
-    if (real) return real;
+    if (real) return rateKeyOfAddress(real);
     const xff = firstHeader(req.headers["x-forwarded-for"]);
     const last = xff.split(",").map((s) => s.trim()).filter(Boolean).pop();
-    if (last) return last;
+    if (last) return rateKeyOfAddress(last);
   }
-  return peer || "unknown";
+  return peer ? rateKeyOfAddress(peer) : "unknown";
 }
 
 /* ------------------------------- hiz siniri -------------------------------- */
@@ -177,12 +237,15 @@ export type RateDecision = { ok: true } | { ok: false; retryAfterSec: number; sc
 
 type Window = { count: number; resetAt: number };
 
+type Limit = { max: number; windowMs: number };
+
 export function createUploadRateLimiter(
-  limits: { perIp: { max: number; windowMs: number }; global: { max: number; windowMs: number } } = PUBLIC_UPLOAD_RATE,
+  limits: { perIp: Limit; global: Limit; globalBytes?: Limit } = PUBLIC_UPLOAD_RATE,
   now: () => number = Date.now,
 ) {
   const perIp = new Map<string, Window>();
   let global: Window = { count: 0, resetAt: 0 };
+  let bytes: Window = { count: 0, resetAt: 0 };
 
   const prune = (t: number) => {
     if (perIp.size < 5000) return;
@@ -211,6 +274,19 @@ export function createUploadRateLimiter(
       global.count += 1;
       return { ok: true };
     },
+
+    /** Yazilacak bayti toplam saatlik butceden ayirir; butce asilirsa yazim yapilmaz. */
+    reserveBytes(n: number): RateDecision {
+      const limit = limits.globalBytes;
+      if (!limit) return { ok: true };
+      const t = now();
+      if (bytes.resetAt <= t) bytes = { count: 0, resetAt: t + limit.windowMs };
+      if (bytes.count + n > limit.max) {
+        return { ok: false, scope: "global", retryAfterSec: Math.max(1, Math.ceil((bytes.resetAt - t) / 1000)) };
+      }
+      bytes.count += n;
+      return { ok: true };
+    },
   };
 }
 
@@ -230,6 +306,7 @@ export type UploadRateLimiter = ReturnType<typeof createUploadRateLimiter>;
 export const LEGACY_PUBLIC_UPLOAD = Object.freeze({ bucket: "uploads", form: "quote-requests" });
 
 export function isLegacyPublicFormUpload(req: FastifyRequest): boolean {
+  if (!isPublicUploadFormEnabled(LEGACY_PUBLIC_UPLOAD.form)) return false;
   const params = (req.params ?? {}) as { bucket?: unknown };
   if (params.bucket !== LEGACY_PUBLIC_UPLOAD.bucket) return false;
   const path = (req.query as { path?: unknown } | undefined)?.path;

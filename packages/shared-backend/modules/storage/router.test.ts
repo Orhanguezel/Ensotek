@@ -69,9 +69,13 @@ function expectNoControllersCalled() {
 describe("storage router auth regression", () => {
   let app: FastifyInstance;
   let validAccessToken: string;
+  let adminToken: string;
+  let editorToken: string;
   let purposeToken: string;
+  const savedForms = process.env.PUBLIC_UPLOAD_FORMS;
 
   beforeAll(async () => {
+    process.env.PUBLIC_UPLOAD_FORMS = "quote-requests";
     const { registerStorage } = await import("./router");
 
     app = Fastify({ logger: false });
@@ -81,11 +85,14 @@ describe("storage router auth regression", () => {
     await app.register(registerStorage);
     await app.ready();
 
+    // Imzasiz kayitla herkesin alabilecegi oturum: genel yazma icin yetmez.
     validAccessToken = app.jwt.sign({
       sub: "user-123",
       email: "user@example.com",
       role: "user",
     });
+    adminToken = app.jwt.sign({ sub: "admin-1", email: "admin@example.com", role: "admin" });
+    editorToken = app.jwt.sign({ sub: "editor-1", email: "editor@example.com", role: "editor" });
 
     purposeToken = app.jwt.sign({
       sub: "user-123",
@@ -104,6 +111,8 @@ describe("storage router auth regression", () => {
 
   afterAll(async () => {
     await app.close();
+    if (savedForms === undefined) delete process.env.PUBLIC_UPLOAD_FORMS;
+    else process.env.PUBLIC_UPLOAD_FORMS = savedForms;
   });
 
   it("allows unauthenticated GET requests to publicServe", async () => {
@@ -160,27 +169,52 @@ describe("storage router auth regression", () => {
       expectNoControllersCalled();
     });
 
-    it(`accepts valid access token on POST ${endpoint.url} and invokes ${endpoint.name}`, async () => {
+    it(`rejects a user-role session on POST ${endpoint.url} with 403 without running controller`, async () => {
       const res = await app.inject({
         method: "POST",
         url: endpoint.url,
-        headers: {
-          authorization: `Bearer ${validAccessToken}`,
-        },
+        headers: { authorization: `Bearer ${validAccessToken}` },
         payload: endpoint.payload,
       });
 
-      expect(res.statusCode).toBe(200);
-      expect(res.json()).toEqual({ ok: true, handler: endpoint.name });
-      expect(endpoint.handler).toHaveBeenCalledTimes(1);
-      expect(publicServe).not.toHaveBeenCalled();
-      for (const other of writeEndpoints) {
-        if (other.name !== endpoint.name) {
-          expect(other.handler).not.toHaveBeenCalled();
-        }
-      }
+      expect(res.statusCode).toBe(403);
+      expectNoControllersCalled();
     });
+
+    for (const [role, token] of [["admin", () => adminToken], ["editor", () => editorToken]] as const) {
+      it(`accepts an ${role} token on POST ${endpoint.url} and invokes ${endpoint.name}`, async () => {
+        const res = await app.inject({
+          method: "POST",
+          url: endpoint.url,
+          headers: { authorization: `Bearer ${token()}` },
+          payload: endpoint.payload,
+        });
+
+        expect(res.statusCode).toBe(200);
+        expect(res.json()).toEqual({ ok: true, handler: endpoint.name });
+        expect(endpoint.handler).toHaveBeenCalledTimes(1);
+        expect(publicServe).not.toHaveBeenCalled();
+        for (const other of writeEndpoints) {
+          if (other.name !== endpoint.name) {
+            expect(other.handler).not.toHaveBeenCalled();
+          }
+        }
+      });
+    }
   }
+
+  it("rejects a user-role session that targets products, even with a traversal path", async () => {
+    for (const url of ["/storage/uploads/upload?path=products/logo.png&upsert=1", "/storage/uploads/upload?path=../../packages/x.ts"]) {
+      const res = await app.inject({
+        method: "POST",
+        url,
+        headers: { authorization: `Bearer ${validAccessToken}` },
+        payload: { filename: "x.png" },
+      });
+      expect(res.statusCode).toBe(403);
+    }
+    expectNoControllersCalled();
+  });
   it("routes unauthenticated form attachments to the limited public uploader", async () => {
     const res = await app.inject({
       method: "POST",
@@ -224,16 +258,44 @@ describe("storage router auth regression", () => {
     });
   }
 
-  it("uses the general uploader for an authenticated request with the old quote-request shape", async () => {
+  it("uses the general uploader for a writer session with the old quote-request shape", async () => {
     const res = await app.inject({
       method: "POST",
       url: "/storage/uploads/upload?path=quote-requests/drawing.pdf",
-      headers: { authorization: `Bearer ${validAccessToken}` },
+      headers: { authorization: `Bearer ${adminToken}` },
       payload: { filename: "drawing.pdf" },
     });
 
     expect(res.statusCode).toBe(200);
     expect(res.json()).toEqual({ ok: true, handler: "uploadToBucket" });
     expect(legacyPublicFormUpload).not.toHaveBeenCalled();
+  });
+
+  it("sends a user-role session with the old quote-request shape to the limited uploader", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/storage/uploads/upload?path=quote-requests/drawing.pdf&upsert=1",
+      headers: { authorization: `Bearer ${validAccessToken}` },
+      payload: { filename: "drawing.pdf" },
+    });
+
+    expect(res.statusCode).toBe(201);
+    expect(res.json()).toEqual({ ok: true, handler: "legacyPublicFormUpload" });
+    expect(uploadToBucket).not.toHaveBeenCalled();
+  });
+
+  it("keeps the old shape session-gated when the quote-requests form is not enabled on this site", async () => {
+    process.env.PUBLIC_UPLOAD_FORMS = "";
+    try {
+      const res = await app.inject({
+        method: "POST",
+        url: "/storage/uploads/upload?path=quote-requests/drawing.pdf&upsert=1",
+        payload: { filename: "drawing.pdf" },
+      });
+      expect(res.statusCode).toBe(401);
+      expectNoControllersCalled();
+    } finally {
+      process.env.PUBLIC_UPLOAD_FORMS = "quote-requests";
+    }
   });
 });

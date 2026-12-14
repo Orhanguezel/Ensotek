@@ -9,6 +9,7 @@ import type { MultipartFile } from "@fastify/multipart";
 import { handleRouteError } from '../_shared';
 import { getCloudinaryConfig, uploadBufferAuto } from "./cloudinary";
 import { buildPublicUrl, stripLeadingSlashes } from "./util";
+import { safeUploadTarget } from "./upload-path";
 import { signMultipartBodySchema, type SignPutBody, type SignMultipartBody } from "./validation";
 import { repoGetByBucketPath, repoInsert, repoIsDup, type StorageInsertInput } from "./repository";
 import type { NewStorageAsset } from "./schema";
@@ -80,16 +81,23 @@ export async function uploadToBucket(req: FastifyRequest, reply: FastifyReply) {
     if (!mp) return reply.code(400).send({ message: "file_required" });
 
     const buf = await mp.toBuffer();
-    const desiredRaw = (query.path ?? mp.filename ?? "file").trim();
-    const desired = normalizePath(bucket, desiredRaw);
-    const cleanName = desired.split("/").pop()!.replace(/[^\w.\-]+/g, "_");
-    const folderRaw = desired.includes("/") ? desired.split("/").slice(0, -1).join("/") : undefined;
-    const folder = folderRaw || bucket; // bucket'ı her zaman folder olarak kullan
+    const target = safeUploadTarget(bucket, String(query.path ?? mp.filename ?? "file"));
+    if (!target) {
+      return reply.code(400).send({ error: { code: "invalid_storage_path", message: "invalid_storage_path" } });
+    }
+    const cleanName = target.name;
+    const folder = target.folder; // klasor yoksa bucket klasor olarak kullanilir
     const publicIdBase = cfg.driver === "local" ? cleanName : cleanName.replace(/\.[^.]+$/, "");
+    const path = `${folder}/${cleanName}`;
+    const upsert = toBool(query.upsert);
+
+    // upsert istenmediyse var olan dosyanin uzerine yazilmaz: kontrol yazimdan once.
+    if (!upsert && (await repoGetByBucketPath(bucket, path))) {
+      return reply.code(409).send({ error: { code: "storage_conflict", message: "asset_already_exists" } });
+    }
 
     const up = await uploadBufferAuto(cfg, buf, { folder, publicId: publicIdBase, mime: mp.mimetype });
 
-    const path = `${folder}/${cleanName}`;
     const recId = randomUUID();
     const provider = cfg.driver === "local" ? "local" : "cloudinary";
 
@@ -108,8 +116,6 @@ export async function uploadToBucket(req: FastifyRequest, reply: FastifyReply) {
       provider_version: typeof up.version === "number" ? up.version : null,
       metadata: null,
     };
-
-    const upsert = toBool(query.upsert);
 
     try {
       await repoInsert(omitNullish(recordBase) as StorageInsertInput);

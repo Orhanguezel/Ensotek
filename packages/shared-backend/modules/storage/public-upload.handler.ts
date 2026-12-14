@@ -13,7 +13,9 @@ import {
   checkPublicUploadFile,
   clientKeyOf,
   displayNameOf,
+  hasEnoughDiskSpace,
   resolvePublicUploadTarget,
+  type DiskSpace,
   type UploadRateLimiter,
 } from "./public-upload.policy";
 
@@ -27,6 +29,19 @@ export type PublicUploadDeps = {
   limiter: UploadRateLimiter;
   newId: () => string;
   maxBytes: number;
+  /** Form bu kurulumda acik mi (PUBLIC_UPLOAD_FORMS). */
+  isFormEnabled: (form: string) => boolean;
+  /** Yerel surucude yazilacak diskin bos/toplam alani; okunamazsa null (yukleme reddedilir). */
+  diskSpace: (cfg: NonNullable<Awaited<ReturnType<typeof getCloudinaryConfig>>>) => Promise<DiskSpace | null>;
+};
+
+export type PublicUploadHandlerOptions = {
+  /**
+   * GECIS: eski teklif formu tek bir ek hata verirse teklifin tamamini gondermiyor.
+   * Bu secenekle tur/boyut/kapasite retleri 200 + `skipped` olarak doner; dosya
+   * yazilmaz, eski form teklifi eksiz gonderir. Yalniz gecis takma adinda kullanilir.
+   */
+  skipRejectedFiles?: boolean;
 };
 
 type FileRequest = FastifyRequest & {
@@ -38,8 +53,14 @@ const isFileTooLarge = (e: unknown) => {
   return code === "FST_REQ_FILE_TOO_LARGE" || code === "FST_FILES_LIMIT" || code === "FST_PARTS_LIMIT";
 };
 
-function reject(req: FastifyRequest, reply: FastifyReply, status: number, code: string, form: string) {
-  req.log.warn({ event: "public_form_upload_rejected", form, reason: code, status }, "public_form_upload_rejected");
+const SKIPPABLE = new Set([413, 415, 429, 507]);
+
+function reject(req: FastifyRequest, reply: FastifyReply, status: number, code: string, form: string, opts?: PublicUploadHandlerOptions) {
+  const skipped = Boolean(opts?.skipRejectedFiles && SKIPPABLE.has(status));
+  req.log.warn({ event: "public_form_upload_rejected", form, reason: code, status, skipped }, "public_form_upload_rejected");
+  if (skipped) {
+    return reply.code(200).send({ id: null, url: null, path: null, skipped: true, error: { code, message: code } });
+  }
   return reply.code(status).send({ error: { code, message: code } });
 }
 
@@ -47,16 +68,16 @@ function reject(req: FastifyRequest, reply: FastifyReply, status: number, code: 
  * Handler fabrikasi. `fixedForm` verilirse :form parametresi yerine o kullanilir
  * (gecis takma adi).
  */
-export function createPublicFormUploadHandler(deps: PublicUploadDeps, fixedForm?: string) {
+export function createPublicFormUploadHandler(deps: PublicUploadDeps, fixedForm?: string, opts: PublicUploadHandlerOptions = {}) {
   return async function publicFormUploadHandler(req: FastifyRequest, reply: FastifyReply) {
     const form = fixedForm ?? String((req.params as { form?: unknown } | undefined)?.form ?? "");
     const target = resolvePublicUploadTarget(form);
-    if (!target) return reject(req, reply, 404, "upload_form_not_found", form.slice(0, 64));
+    if (!target || !deps.isFormEnabled(form)) return reject(req, reply, 404, "upload_form_not_found", form.slice(0, 64));
 
     const rate = deps.limiter.hit(clientKeyOf(req));
     if (!rate.ok) {
       reply.header("Retry-After", String(rate.retryAfterSec));
-      return reject(req, reply, 429, rate.scope === "ip" ? "upload_rate_limited" : "upload_capacity_reached", form);
+      return reject(req, reply, 429, rate.scope === "ip" ? "upload_rate_limited" : "upload_capacity_reached", form, opts);
     }
 
     const cfg = await deps.getConfig();
@@ -71,14 +92,30 @@ export function createPublicFormUploadHandler(deps: PublicUploadDeps, fixedForm?
       if (!mp) return reject(req, reply, 400, "file_required", form);
       buf = await mp.toBuffer();
     } catch (e) {
-      if (isFileTooLarge(e)) return reject(req, reply, 413, "file_too_large", form);
+      if (isFileTooLarge(e)) return reject(req, reply, 413, "file_too_large", form, opts);
       return reject(req, reply, 400, "invalid_multipart_body", form);
     }
-    if (buf.length > deps.maxBytes) return reject(req, reply, 413, "file_too_large", form);
+    if (buf.length > deps.maxBytes) return reject(req, reply, 413, "file_too_large", form, opts);
 
     const check = checkPublicUploadFile(mp.filename, mp.mimetype, buf);
     if (!check.ok) {
-      return reject(req, reply, check.reason === "empty_file" ? 400 : 415, check.reason, form);
+      return reject(req, reply, check.reason === "empty_file" ? 400 : 415, check.reason, form, opts);
+    }
+
+    // Disk doldurma freni: saatlik toplam bayt butcesi ve yerel diskte asgari bos alan.
+    if (cfg.driver === "local") {
+      let space: DiskSpace | null = null;
+      try {
+        space = await deps.diskSpace(cfg);
+      } catch (err) {
+        req.log.error({ err, event: "public_form_upload_disk_check_failed", form }, "public_form_upload_disk_check_failed");
+      }
+      if (!hasEnoughDiskSpace(space, buf.length)) return reject(req, reply, 507, "storage_low_disk", form, opts);
+    }
+    const budget = deps.limiter.reserveBytes(buf.length);
+    if (!budget.ok) {
+      reply.header("Retry-After", String(budget.retryAfterSec));
+      return reject(req, reply, 429, "upload_capacity_reached", form, opts);
     }
 
     // Yol tamamen sunucuda uretilir: istemcinin path/upsert/ad girdisi kullanilmaz.
