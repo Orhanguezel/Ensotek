@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=/var/www/ekosistem-sosyal-medya
+root=/var/www/tanitio
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 backup="/var/backups/tanitio-gsc-reliability-$stamp"
 python3 - "$root" <<'PY'
@@ -33,10 +33,10 @@ rollback() {
  cp -p "$backup/metric-glossary.ts" "$root/dashboard/src/components/marketing/metric-glossary.ts"
  mv "$root/dashboard/.next" "$root/dashboard/.next.failed-gsc-$stamp"
  mv "$backup/next" "$root/dashboard/.next"
- pm2 restart ekosistem-sosyal-backend ekosistem-sosyal-dashboard >/dev/null
+ pm2 restart tanitio-backend tanitio-dashboard >/dev/null
  exit 1
 }
-if ! pm2 restart ekosistem-sosyal-backend ekosistem-sosyal-dashboard >/dev/null; then rollback; fi
+if ! pm2 restart tanitio-backend tanitio-dashboard >/dev/null; then rollback; fi
 ok=false
 for ((attempt=1; attempt<=30; attempt++)); do
  if curl -fsS --max-time 20 https://panel.tanitio.com/login -o /dev/null && curl -fsS --max-time 10 http://127.0.0.1:8089/api/v1/health -o /dev/null; then ok=true;break;fi

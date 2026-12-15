@@ -1,0 +1,119 @@
+{
+  "origin": "https://www.karbonkompozit.com.tr",
+  "pages": [
+    {
+      "path": "/tr",
+      "title": "Karbon Fiber ve CTP Kompozit Üretimi - MOE Kompozit",
+      "length": 51,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Karbon+Fiber+ve+CTP+Kompozit+%C3%9Cretimi&locale=tr&page=%2F"
+    },
+    {
+      "path": "/tr/products",
+      "title": "Karbon Fiber, CTP ve Cam Elyaf Ürünler - MOE Kompozit",
+      "length": 53,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Karbon+Fiber%2C+CTP+ve+Cam+Elyaf+%C3%9Cr%C3%BCnler&locale=tr&page=%2Fproducts"
+    },
+    {
+      "path": "/tr/solutions",
+      "title": "Endüstriyel Kompozit Çözümleri - MOE Kompozit",
+      "length": 45,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=End%C3%BCstriyel+Kompozit+%C3%87%C3%B6z%C3%BCmleri&locale=tr&page=%2Fsolutions"
+    },
+    {
+      "path": "/tr/references",
+      "title": "Kompozit Proje Referansları ve İş Birliği - MOE Kompozit",
+      "length": 56,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Kompozit+Proje+Referanslar%C4%B1+ve+%C4%B0%C5%9F+Birli%C4%9Fi&locale=tr&page=%2Freferences"
+    },
+    {
+      "path": "/tr/gallery",
+      "title": "Kompozit Üretim ve Proje Galerisi - MOE Kompozit",
+      "length": 48,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Kompozit+%C3%9Cretim+ve+Proje+Galerisi&locale=tr&page=%2Fgallery"
+    },
+    {
+      "path": "/tr/blog",
+      "title": "Kompozit Mühendisliği ve Üretim Blogu - MOE Kompozit",
+      "length": 52,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Kompozit+M%C3%BChendisli%C4%9Fi+ve+%C3%9Cretim+Blogu&locale=tr&page=%2Fblog"
+    },
+    {
+      "path": "/tr/about",
+      "title": "Hakkımızda ve Kompozit Üretim Yaklaşımımız - MOE Kompozit",
+      "length": 57,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Hakk%C4%B1m%C4%B1zda+ve+Kompozit+%C3%9Cretim+Yakla%C5%9F%C4%B1m%C4%B1m%C4%B1z&locale=tr&page=%2Fabout"
+    },
+    {
+      "path": "/tr/contact",
+      "title": "Kompozit Projeleriniz İçin İletişim - MOE Kompozit",
+      "length": 50,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Kompozit+Projeleriniz+%C4%B0%C3%A7in+%C4%B0leti%C5%9Fim&locale=tr&page=%2Fcontact"
+    },
+    {
+      "path": "/tr/offer",
+      "title": "Kompozit Üretim İçin Teklif Talebi - MOE Kompozit",
+      "length": 49,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Kompozit+%C3%9Cretim+%C4%B0%C3%A7in+Teklif+Talebi&locale=tr&page=%2Foffer"
+    },
+    {
+      "path": "/en",
+      "title": "Carbon Fiber and FRP Manufacturing - MOE Kompozit",
+      "length": 49,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Carbon+Fiber+and+FRP+Manufacturing&locale=en&page=%2F"
+    },
+    {
+      "path": "/en/products",
+      "title": "Carbon Fiber and Fiberglass Products - MOE Kompozit",
+      "length": 51,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Carbon+Fiber+and+Fiberglass+Products&locale=en&page=%2Fproducts"
+    },
+    {
+      "path": "/en/solutions",
+      "title": "Industrial Composite Solutions - MOE Kompozit",
+      "length": 45,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Industrial+Composite+Solutions&locale=en&page=%2Fsolutions"
+    },
+    {
+      "path": "/en/references",
+      "title": "Composite Projects and References - MOE Kompozit",
+      "length": 48,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Composite+Projects+and+References&locale=en&page=%2Freferences"
+    },
+    {
+      "path": "/en/gallery",
+      "title": "Composite Manufacturing Gallery - MOE Kompozit",
+      "length": 46,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Composite+Manufacturing+Gallery&locale=en&page=%2Fgallery"
+    },
+    {
+      "path": "/en/blog",
+      "title": "Composite Engineering and Production Blog - MOE Kompozit",
+      "length": 56,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Composite+Engineering+and+Production+Blog&locale=en&page=%2Fblog"
+    },
+    {
+      "path": "/en/about",
+      "title": "About Our Composite Manufacturing - MOE Kompozit",
+      "length": 48,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=About+Our+Composite+Manufacturing&locale=en&page=%2Fabout"
+    },
+    {
+      "path": "/en/contact",
+      "title": "Contact Us for Composite Projects - MOE Kompozit",
+      "length": 48,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Contact+Us+for+Composite+Projects&locale=en&page=%2Fcontact"
+    },
+    {
+      "path": "/en/offer",
+      "title": "Request a Composite Manufacturing Quote - MOE Kompozit",
+      "length": 54,
+      "og_image": "https://www.karbonkompozit.com.tr/share-image?title=Request+a+Composite+Manufacturing+Quote&locale=en&page=%2Foffer"
+    }
+  ],
+  "llms_links": 22,
+  "cards_checked": [
+    "tr",
+    "en"
+  ],
+  "passed": true
+}

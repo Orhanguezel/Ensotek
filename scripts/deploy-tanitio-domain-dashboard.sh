@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=/var/www/ekosistem-sosyal-medya/dashboard
+root=/var/www/tanitio/dashboard
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 backup="/var/backups/tanitio-domain-dashboard-$stamp"
 stage="$root/.next.domain-$stamp"
@@ -23,11 +23,11 @@ rollback() {
  for file in "${files[@]}"; do cp -p "$backup/$file" "$root/$file"; done
  mv "$root/.next" "$root/.next.domain-failed-$stamp"
  mv "$backup/next" "$root/.next"
- pm2 restart ekosistem-sosyal-dashboard >/dev/null
+ pm2 restart tanitio-dashboard >/dev/null
  echo 'ROLLED BACK' >&2
  exit 1
 }
-if ! pm2 restart ekosistem-sosyal-dashboard >/dev/null; then rollback; fi
+if ! pm2 restart tanitio-dashboard >/dev/null; then rollback; fi
 ok=false
 for attempt in 1 2 3 4 5; do
  if curl -fsS --max-time 20 https://panel.tanitio.com/login -o /dev/null; then ok=true; break; fi

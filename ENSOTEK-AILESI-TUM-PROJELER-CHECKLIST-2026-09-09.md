@@ -1,6 +1,6 @@
 # Ensotek ailesi — birleşik denetim ve Tanitio eksikleri checklist’i
 
-**Derleme tarihi:** 9 Eylül 2026. **Kapsam:** `ensotek_com_tr`, `ensotek_de`, `kompozit`, `kuhlturm`; ortak `packages/` ve ilgili Tanitio işleri (`../ekosistem-sosyal-medya`).
+**Derleme tarihi:** 9 Eylül 2026. **Kapsam:** `ensotek_com_tr`, `ensotek_de`, `kompozit`, `kuhlturm`; ortak `packages/` ve ilgili Tanitio işleri (`../tanitio`).
 
 Bu dosya dört projenin **ortak takip noktasıdır**. Site denetimleri ile Tanitio’nun bulduğu hata, veri kalitesi, entegrasyon ve içerik eksikleri birleştirildi. İlk derlemeden sonra kullanıcı talebiyle uygulama ve canlı kabul yapıldı. 9 Eylül kapanış kanıtları [S17] altında; yalnız kabulü tamamlanan kutular işaretlidir. Açık kalanlar arasında yazılım işleri, işletme verisi, hesap erişimi ve ileri tarih ölçümleri vardır.
 
@@ -241,9 +241,9 @@ Ortak kayda taşınanlar: **T01 → ORT01**, **T19 → ORT04**. Diğer ortak kab
 
 - [ ] **T26 · P1 · kuhlturm / site / kurumsal içerik · Veri/doğrulama — Impressum tüzel kimliği ve gerçek referans derinliği** Mevcut genel telif/bağlantı metnine sorumlu işletmenin doğrulanmış kimliği ve uygulanabilir bilgileri sağla; kısa jenerik referans metinlerini izinli gerçek vaka kapsamıyla güçlendir. Yorum temizliği ORT02, iddialar ORT10 altında. Kaynak: [S8].
 
-## 6. Tanitio / ekosistem-sosyal-medya — uygulama yeri bu repo olan işler
+## 6. Tanitio — uygulama yeri bu repo olan işler
 
-Aşağıdaki işler web frontend’lerine paralel panel kodu yazılarak çözülmez. Sahip repo: `../ekosistem-sosyal-medya`.
+Aşağıdaki işler web frontend’lerine paralel panel kodu yazılarak çözülmez. Sahip repo: `../tanitio`.
 
 - [x] **TAN01 · P1 · Tanitio / dört tenant / backend+dashboard · Hazır, deploy bekliyor — GTM bağlantı testi düzeltmesini canlı kabulden geçir** /marketing/gtm-access taze container GET kullansın; token varlığını erişim kabulü saymasın. GA4-only Türkiye/Kühlturm applicable:false, opsiyonel kart ve test düğmesiz; eski yanlış hatalar yeni arıza gibi görünmesin. [S1] son takipte 4+7 test ve typecheck/scope guard geçmiş, canlı UI kabulü yok. Kaynak: [S1]. **9 Eylül kabulü:** Canlı API ve dört tenant tarayıcı kabulü geçti: iki gerçek Test Et başarılı, iki opsiyonel kart düğmesiz. 18 regresyon testi ve build/scope guard geçti. [S17].
 
@@ -310,11 +310,11 @@ Kapatılan her iş için bu tabloya kayıt eklenir; tarihli kaynak raporlar geri
 
 Kaynak önceliği: aynı belgedeki son kabul/takip bölümü → tarihli yeni denetim → eski brief. Eski rakamlar güncel canlı durum diye yeniden üretilmedi; uygulama turunda yapılan yeni canlı kontroller [S17] içinde ayrıca kayıtlıdır.
 
-- **S1:** [Tanitio dört tenant son analitik, içerik API ve GTM takip durumu](../ekosistem-sosyal-medya/ENSOTEK-AILESI-ANALITIK-DURUM-2026-09-09.md)
-- **S2:** [MOE tenant, sosyal ve iddia eksikleri](../ekosistem-sosyal-medya/MOE-KOMPOZIT-TENANT-KONTROL-2026-09-09.md)
-- **S3:** [Ensotek Türkiye rakip/strateji ve kalanlar](../ekosistem-sosyal-medya/ENSOTEK-TR-RAKIP-STRATEJI-2026-09-09.md)
-- **S4:** [MOE web/sosyal büyüme planı](../ekosistem-sosyal-medya/MOE-KOMPOZIT-RAKIP-STRATEJI-2026-09-09.md)
-- **S5:** [Kühlturm rakip/strateji ve ölçüm eksikleri](../ekosistem-sosyal-medya/KUHLTURM-RAKIP-STRATEJI-2026-09-09.md)
+- **S1:** [Tanitio dört tenant son analitik, içerik API ve GTM takip durumu](../tanitio/ENSOTEK-AILESI-ANALITIK-DURUM-2026-09-09.md)
+- **S2:** [MOE tenant, sosyal ve iddia eksikleri](../tanitio/MOE-KOMPOZIT-TENANT-KONTROL-2026-09-09.md)
+- **S3:** [Ensotek Türkiye rakip/strateji ve kalanlar](../tanitio/ENSOTEK-TR-RAKIP-STRATEJI-2026-09-09.md)
+- **S4:** [MOE web/sosyal büyüme planı](../tanitio/MOE-KOMPOZIT-RAKIP-STRATEJI-2026-09-09.md)
+- **S5:** [Kühlturm rakip/strateji ve ölçüm eksikleri](../tanitio/KUHLTURM-RAKIP-STRATEJI-2026-09-09.md)
 - **S6:** [MOE GSC Inspection ve Tanitio kod işleri](kompozit/SEO-GSC-BULGULAR-VE-DUZELTME-CHECKLIST-2026-09-09.md)
 - **S7:** [Kompozit 16 bulgu ve ham kanıtları](kompozit/DENETIM-RAPORU-2026-09-09.md)
 - **S8:** [Kühlturm 21 bulgu ve tekrar kontrolleri](kuhlturm/DENETIM-RAPORU-2026-09-09.md)
@@ -327,11 +327,11 @@ Kaynak önceliği: aynı belgedeki son kabul/takip bölümü → tarihli yeni de
 - **S15:** [Almanya GA4/GTM ve eski ikinci tag kaydı](ensotek_de/docs/qa/2026-09-09-ga4-activation.md)
 - **S16:** [Dört site SMTP/bildirim briefi; güncel kabul gerektirir](docs/CODEX-BRIEF-smtp-mail-bildirim.md)
 
-[S1]: ../ekosistem-sosyal-medya/ENSOTEK-AILESI-ANALITIK-DURUM-2026-09-09.md
-[S2]: ../ekosistem-sosyal-medya/MOE-KOMPOZIT-TENANT-KONTROL-2026-09-09.md
-[S3]: ../ekosistem-sosyal-medya/ENSOTEK-TR-RAKIP-STRATEJI-2026-09-09.md
-[S4]: ../ekosistem-sosyal-medya/MOE-KOMPOZIT-RAKIP-STRATEJI-2026-09-09.md
-[S5]: ../ekosistem-sosyal-medya/KUHLTURM-RAKIP-STRATEJI-2026-09-09.md
+[S1]: ../tanitio/ENSOTEK-AILESI-ANALITIK-DURUM-2026-09-09.md
+[S2]: ../tanitio/MOE-KOMPOZIT-TENANT-KONTROL-2026-09-09.md
+[S3]: ../tanitio/ENSOTEK-TR-RAKIP-STRATEJI-2026-09-09.md
+[S4]: ../tanitio/MOE-KOMPOZIT-RAKIP-STRATEJI-2026-09-09.md
+[S5]: ../tanitio/KUHLTURM-RAKIP-STRATEJI-2026-09-09.md
 [S6]: kompozit/SEO-GSC-BULGULAR-VE-DUZELTME-CHECKLIST-2026-09-09.md
 [S7]: kompozit/DENETIM-RAPORU-2026-09-09.md
 [S8]: kuhlturm/DENETIM-RAPORU-2026-09-09.md

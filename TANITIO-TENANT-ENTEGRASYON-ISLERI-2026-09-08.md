@@ -12,7 +12,7 @@ düzeltilmesi/eklenmesi gereken** işleri listeler.
 | `karbonkompozit` | www.karbonkompozit.com.tr | `kompozit` |
 | `kuhlturm` | kuhlturm.com | `kuhlturm` |
 
-> Tanitio tarafındaki karşılık: `ekosistem-sosyal-medya` reposunda seed
+> Tanitio tarafındaki karşılık: `tanitio` reposunda seed
 > `350_ensotek_family_tenants.sql` + `351_ensotek_family_profiles.sql` ve
 > durum raporu `ENSOTEK-AILESI-TENANT-DURUM-2026-09-08.md`.
 
@@ -91,7 +91,7 @@ içerik çekilemez ve yayın yapılamaz.
 ### B1. İçerik kaynağı ucu (en yüksek getirili iş)
 
 Tanitio, sitenin makale ve ürünlerini çekip "Sosyal Medyada Paylaş" akışına
-sokuyor. Kontrat: `ekosistem-sosyal-medya/CONTENT-SOURCE-API-KONTRATI.md`
+sokuyor. Kontrat: `tanitio/CONTENT-SOURCE-API-KONTRATI.md`
 (standart `/articles` + `/products`, `X-Api-Key` başlığı).
 
 **İyi haber: sıfırdan iş değil.** Üç sitede de modüller zaten var —

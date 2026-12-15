@@ -1,0 +1,2 @@
+curl: (7) Failed to connect to 127.0.0.1 port 3020 after 0 ms: Couldn't connect to server
+DEPLOYED kompozit backup=/var/www/Ensotek/kompozit/frontend/.next/standalone.before-checklist-20260922T105245Z

@@ -1,0 +1,93 @@
+{
+  "id": "7ea50b8d-45ef-11f1-9216-d2e8d4badcde",
+  "key": "kompozit__seo_pages",
+  "locale": "en",
+  "value": {
+    "blog": {
+      "title": "Blog — Composite Engineering and Production Insights",
+      "no_index": false,
+      "og_image": "",
+      "description": "Technical blog content on carbon fiber, FRP, fiberglass, molding, surface quality and industrial composite applications."
+    },
+    "home": {
+      "title": "Carbon Fiber, FRP and Fiberglass Composite Manufacturing",
+      "no_index": false,
+      "og_image": "",
+      "description": "MOE Kompozit is a B2B composite brand for carbon fiber, FRP and fiberglass projects, supporting sampling, engineering and repeatable production."
+    },
+    "about": {
+      "title": "About Us",
+      "no_index": false,
+      "og_image": "",
+      "description": "Discover how MOE Kompozit applies Ensotek engineering experience to carbon fiber, FRP and fiberglass composite projects."
+    },
+    "legal": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "offer": {
+      "title": "Quote Request — Composite Quote, Feasibility and Lead Time",
+      "no_index": false,
+      "og_image": "",
+      "description": "Create a fast B2B quote request for your composite project with category, sector, quantity, lead time and technical files."
+    },
+    "contact": {
+      "title": "Contact — Technical Contact for Sampling and Quotes",
+      "no_index": false,
+      "og_image": "",
+      "description": "Contact MOE Kompozit for technical fit, sampling, lead time and quote discussions for carbon fiber, FRP and fiberglass projects."
+    },
+    "gallery": {
+      "title": "Gallery — Composite Production and Project Visuals",
+      "no_index": false,
+      "og_image": "",
+      "description": "View composite production facility, molding, assembly, product detail and completed project visuals in the MOE Kompozit gallery."
+    },
+    "products": {
+      "title": "Our Products — Carbon Fiber, FRP and Fiberglass Parts",
+      "no_index": false,
+      "og_image": "",
+      "description": "Browse carbon fiber, FRP and fiberglass composite products built for lightweighting, durability, surface quality and repeatable B2B production."
+    },
+    "blog-post": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "solutions": {
+      "title": "Solutions",
+      "no_index": false,
+      "og_image": "",
+      "description": "Explore planter, tank, funeral-sector and custom B2B composite solutions with material selection, production discipline and quote steps."
+    },
+    "references": {
+      "title": "References — Enterprise Collaboration and Delivery Discipline",
+      "no_index": false,
+      "og_image": "",
+      "description": "MOE Kompozit references summarize enterprise collaboration, application types and repeatable composite production delivery discipline."
+    },
+    "gallery-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "product-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "solution-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    }
+  },
+  "created_at": "2026-05-02T06:23:54.944Z",
+  "updated_at": "2026-05-05T16:14:50.529Z"
+}

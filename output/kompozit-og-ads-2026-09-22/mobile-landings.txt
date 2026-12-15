@@ -1,0 +1,9 @@
+### Result
+[{"url":"https://www.karbonkompozit.com.tr/tr/solutions/solution-planters","width":320,"documentWidth":320,"h1":"Kompozit saksı ve peyzaj ürünleri","brokenImages":[]},{"url":"https://www.karbonkompozit.com.tr/tr/solutions/solution-custom-b2b","width":320,"documentWidth":320,"h1":"Özel B2B kompozit imalat ve ihracat","brokenImages":[]},{"url":"https://www.karbonkompozit.com.tr/tr/products/lunapark-oyuncaklari-kabini","width":320,"documentWidth":320,"h1":"Lunapark Oyuncakları","brokenImages":[]}]
+### Ran Playwright code
+```js
+await (async page => { const results=[]; for (const path of ["/tr/solutions/solution-planters","/tr/solutions/solution-custom-b2b","/tr/products/lunapark-oyuncaklari-kabini"]) { await page.goto("https://www.karbonkompozit.com.tr"+path); await page.waitForTimeout(1200); results.push(await page.evaluate(()=>({url:location.href,width:innerWidth,documentWidth:document.documentElement.scrollWidth,h1:document.querySelector("h1")?.textContent,brokenImages:[...document.querySelectorAll("main img")].filter(i=>i.complete && !i.naturalWidth).map(i=>i.src)}))); } return results; })(page);
+```
+### Page
+- Page URL: https://www.karbonkompozit.com.tr/tr/products/lunapark-oyuncaklari-kabini
+- Page Title: Kompozit Lunapark Oyuncakları ve Kabinleri MOE Kompozit

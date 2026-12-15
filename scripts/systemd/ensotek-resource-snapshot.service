@@ -1,0 +1,13 @@
+[Unit]
+Description=Record Ensotek resource measurements locally
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/ensotek-resource-snapshot.py
+User=root
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/var/log/ensotek-resources /var/lib/ensotek-resources

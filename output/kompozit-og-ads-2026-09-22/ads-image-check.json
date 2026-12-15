@@ -1,0 +1,74 @@
+[
+  {
+    "id": "418492095620",
+    "width": 1086,
+    "height": 1086,
+    "bytes": 130857,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "418601302369",
+    "width": 1086,
+    "height": 1086,
+    "bytes": 220079,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "419062372463",
+    "width": 1448,
+    "height": 760,
+    "bytes": 210124,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "419062510853",
+    "width": 1448,
+    "height": 761,
+    "bytes": 114430,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "423942128161",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 742464,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "423942128293",
+    "width": 1200,
+    "height": 628,
+    "bytes": 211966,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "423942128569",
+    "width": 1536,
+    "height": 804,
+    "bytes": 199907,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "424024944891",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 419030,
+    "format": "JPEG",
+    "technical_pass": true
+  },
+  {
+    "id": "424024945035",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 549414,
+    "format": "JPEG",
+    "technical_pass": true
+  }
+]

@@ -36,3 +36,15 @@ test('disabled integration fails closed and paths use the actual site routes',as
  expect(contentPath('ensotek_de','de',{slug:'teil',item_type:'sparepart'},true)).toBe('/de/sparepart/teil');
  await app.close();
 });
+
+test('Tanitio explorer sort contract supports newest, updated, legacy recent and popular',async()=>{
+ for(const site of ['kompozit','ensotek_de','ensotek_com_tr','kuhlturm'] as const){
+  const queries:string[]=[];const app=Fastify();await registerTanitioContent(app,{site,apiKey:()=> 'test',query:async(sql)=>{queries.push(sql);return sql.includes('COUNT')?[{total:0}]:[];}});
+  for(const resource of ['articles','products','pages'])for(const sort of ['newest','updated','recent','popular']){
+   queries.length=0;const r=await app.inject({url:`/api/integrations/tanitio/${resource}?limit=24&offset=0&sort=${sort}`,headers:{authorization:'Bearer test'}});
+   expect(r.statusCode).toBe(200);const sql=queries.find(x=>x.includes('LIMIT'))!;
+   expect(sql.includes(sort==='newest'?'p.created_at DESC,p.id ASC':'GREATEST(p.updated_at,i.updated_at) DESC,p.id ASC')).toBe(true);
+  }
+  await app.close();
+ }
+});

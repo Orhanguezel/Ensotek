@@ -1,0 +1,132 @@
+{
+  "origin": "https://www.karbonkompozit.com.tr",
+  "passed": true,
+  "pages": [
+    {
+      "path": "/tr",
+      "guide_words": 139,
+      "images": 30,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/products",
+      "guide_words": 146,
+      "images": 29,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/solutions",
+      "guide_words": 207,
+      "images": 21,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/references",
+      "guide_words": 146,
+      "images": 17,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/gallery",
+      "guide_words": 197,
+      "images": 20,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/blog",
+      "guide_words": 204,
+      "images": 21,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/about",
+      "guide_words": 200,
+      "images": 17,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/contact",
+      "guide_words": 143,
+      "images": 17,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/tr/offer",
+      "guide_words": 145,
+      "images": 17,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en",
+      "guide_words": 159,
+      "images": 24,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/products",
+      "guide_words": 165,
+      "images": 23,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/solutions",
+      "guide_words": 227,
+      "images": 15,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/references",
+      "guide_words": 175,
+      "images": 11,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/gallery",
+      "guide_words": 233,
+      "images": 14,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/blog",
+      "guide_words": 237,
+      "images": 15,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/about",
+      "guide_words": 232,
+      "images": 11,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/contact",
+      "guide_words": 162,
+      "images": 11,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    },
+    {
+      "path": "/en/offer",
+      "guide_words": 162,
+      "images": 11,
+      "missing_dimensions": [],
+      "faq_graphs": 1
+    }
+  ]
+}

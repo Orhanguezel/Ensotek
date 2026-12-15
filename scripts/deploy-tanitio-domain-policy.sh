@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=/var/www/ekosistem-sosyal-medya
+root=/var/www/tanitio
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 backup="/var/backups/tanitio-domain-policy-$stamp"
 stage="/tmp/tanitio-domain-policy-$stamp"
@@ -24,10 +24,10 @@ rollback() {
  for file in "${files[@]}"; do
   if test -f "$backup/$file"; then cp -p "$backup/$file" "$root/$file"; else rm -f "$root/$file"; fi
  done
- pm2 restart ekosistem-sosyal-backend >/dev/null
+ pm2 restart tanitio-backend >/dev/null
  exit 1
 }
-if ! pm2 restart ekosistem-sosyal-backend >/dev/null; then rollback; fi
+if ! pm2 restart tanitio-backend >/dev/null; then rollback; fi
 ok=false
 for attempt in 1 2 3 4 5; do
  if curl -fsS --max-time 20 http://127.0.0.1:8089/api/health -o /dev/null; then ok=true; break; fi

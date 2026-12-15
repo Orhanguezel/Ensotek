@@ -60,6 +60,7 @@ export async function registerTanitioContent(app: FastifyInstance, options: {
       defaultLocale: profile.locale, locales: profile.locales,
       resources: ['articles', 'products', 'pages'], fullContent: true,
       pagination: { mode: 'offset', maxLimit: 60 },
+      sorting: { supported: ['newest', 'updated', 'popular', 'recent'], default: 'updated', recentAlias: 'updated' },
       sync: { updatedSince: true, tombstones: false, fullReconciliationRequired: true },
     }));
     for (const resource of ['articles', 'products', 'pages'] as const) {
@@ -68,7 +69,7 @@ export async function registerTanitioContent(app: FastifyInstance, options: {
         const q = req.query || {};
         const locale = q.locale || profile.locale;
         const limit = Number(q.limit ?? 24), offset = Number(q.offset ?? 0);
-        if (!profile.locales.includes(locale) || !Number.isInteger(limit) || limit < 1 || limit > 60 || !Number.isInteger(offset) || offset < 0 || offset > 100000 || (q.q && (typeof q.q !== 'string' || q.q.length > 256)) || q.cursor || (q.updated_since && !/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(q.updated_since)) || (q.updated_since && !Number.isFinite(Date.parse(q.updated_since))) || (q.sort && !['recent', 'popular'].includes(q.sort))) {
+        if (!profile.locales.includes(locale) || !Number.isInteger(limit) || limit < 1 || limit > 60 || !Number.isInteger(offset) || offset < 0 || offset > 100000 || (q.q && (typeof q.q !== 'string' || q.q.length > 256)) || q.cursor || (q.updated_since && !/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(q.updated_since)) || (q.updated_since && !Number.isFinite(Date.parse(q.updated_since))) || (q.sort && !['newest', 'updated', 'recent', 'popular'].includes(q.sort))) {
           return reply.code(400).send({ error: { code: 'INVALID_QUERY', message: 'Invalid locale, pagination, sort or updated_since' } });
         }
         const id = req.params?.id;
@@ -86,7 +87,8 @@ export async function registerTanitioContent(app: FastifyInstance, options: {
         const clause = where.join(' AND ');
         const count = await options.query(`SELECT COUNT(*) total FROM ${table} WHERE ${clause}`, values);
         const fields = product ? 'p.item_type,p.image_url,p.images,i.description AS content,NULL AS summary,NULL AS module_key' : 'p.module_key,COALESCE(NULLIF(p.featured_image,\'\'),p.image_url) AS image_url,p.images,i.content,i.summary';
-        const rows = await options.query(`SELECT p.id,i.locale,i.title,i.slug,${fields},p.created_at,GREATEST(p.updated_at,i.updated_at) AS updated_at FROM ${table} WHERE ${clause} ORDER BY ${product && q.sort === 'popular' ? 'p.is_featured DESC,' : ''}GREATEST(p.updated_at,i.updated_at) DESC,p.id ASC LIMIT ? OFFSET ?`, [...values, id ? 1 : limit, id ? 0 : offset]);
+        const orderBy = q.sort === 'newest' ? 'p.created_at DESC' : 'GREATEST(p.updated_at,i.updated_at) DESC';
+        const rows = await options.query(`SELECT p.id,i.locale,i.title,i.slug,${fields},p.created_at,GREATEST(p.updated_at,i.updated_at) AS updated_at FROM ${table} WHERE ${clause} ORDER BY ${product && q.sort === 'popular' ? 'p.is_featured DESC,' : ''}${orderBy},p.id ASC LIMIT ? OFFSET ?`, [...values, id ? 1 : limit, id ? 0 : offset]);
         const items = rows.map(row => {
           const body = html(row.content);
           let images: unknown[] = []; try { const parsed = typeof row.images === 'string' ? JSON.parse(row.images) : row.images; if (Array.isArray(parsed)) images = parsed; } catch {}

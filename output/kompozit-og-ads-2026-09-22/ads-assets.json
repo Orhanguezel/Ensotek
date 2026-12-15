@@ -1,0 +1,162 @@
+{
+  "fetchedAt": "2026-09-22T11:00:57.087Z",
+  "tenant": "moe-kompozit-4de92704",
+  "customerId": "6966050193",
+  "campaignId": "24282233701",
+  "period": [
+    "2026-08-23",
+    "2026-09-21"
+  ],
+  "queries": {
+    "assets": {
+      "query": "SELECT asset.id, asset.name, asset.image_asset.full_size.url, asset.image_asset.full_size.width_pixels, asset.image_asset.full_size.height_pixels, asset.image_asset.mime_type, asset.image_asset.file_size FROM asset WHERE asset.id IN (423942128161,423942128293,424024944891,424024945035,418492095620,419062510853,423942128569,418601302369,419062372463)",
+      "status": 200,
+      "rows": [
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/418492095620",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "1086",
+                "widthPixels": "1086",
+                "url": "https://tpc.googlesyndication.com/simgad/16459980804826424060"
+              },
+              "fileSize": "130857"
+            },
+            "id": "418492095620",
+            "name": "Web sitesi resmi - 2026-09-07 18:05:36.682 (6)_1.jpg"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/418601302369",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "1086",
+                "widthPixels": "1086",
+                "url": "https://tpc.googlesyndication.com/simgad/4999592638539919123"
+              },
+              "fileSize": "220079"
+            },
+            "id": "418601302369",
+            "name": "Web sitesi resmi - 2026-09-07 18:05:36.683_1.jpg"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/419062372463",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "760",
+                "widthPixels": "1448",
+                "url": "https://tpc.googlesyndication.com/simgad/15168804863385402499"
+              },
+              "fileSize": "210124"
+            },
+            "id": "419062372463",
+            "name": "Web sitesi resmi - 2026-09-07 18:05:36.683_1,91:1.jpg"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/419062510853",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "761",
+                "widthPixels": "1448",
+                "url": "https://tpc.googlesyndication.com/simgad/7106390938754630110"
+              },
+              "fileSize": "114430"
+            },
+            "id": "419062510853",
+            "name": "Web sitesi resmi - 2026-09-07 18:05:36.682 (6)_1,91:1.jpg"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128161",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "1200",
+                "widthPixels": "1200",
+                "url": "https://tpc.googlesyndication.com/simgad/9344334975921016176"
+              },
+              "fileSize": "742464"
+            },
+            "id": "423942128161",
+            "name": "MOE saksi-peyzaj-seti-kare 20260922"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128293",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "628",
+                "widthPixels": "1200",
+                "url": "https://tpc.googlesyndication.com/simgad/9703267532966530112"
+              },
+              "fileSize": "211966"
+            },
+            "id": "423942128293",
+            "name": "MOE saksi-krem-yatay 20260922"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128569",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "804",
+                "widthPixels": "1536",
+                "url": "https://tpc.googlesyndication.com/simgad/980877197730395104"
+              },
+              "fileSize": "199907"
+            },
+            "id": "423942128569",
+            "name": "MOE ctp-koruyucu-govde-yatay 20260922"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/424024944891",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "1200",
+                "widthPixels": "1200",
+                "url": "https://tpc.googlesyndication.com/simgad/14171774157900955445"
+              },
+              "fileSize": "419030"
+            },
+            "id": "424024944891",
+            "name": "MOE saksi-krem-kare 20260922"
+          }
+        },
+        {
+          "asset": {
+            "resourceName": "customers/6966050193/assets/424024945035",
+            "imageAsset": {
+              "mimeType": "IMAGE_JPEG",
+              "fullSize": {
+                "heightPixels": "1200",
+                "widthPixels": "1200",
+                "url": "https://tpc.googlesyndication.com/simgad/10376700573713935016"
+              },
+              "fileSize": "549414"
+            },
+            "id": "424024945035",
+            "name": "MOE saksi-bronz-kare 20260922"
+          }
+        }
+      ]
+    }
+  }
+}
