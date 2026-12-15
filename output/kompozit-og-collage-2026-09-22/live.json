@@ -1,0 +1,22 @@
+[
+  {
+    "page": "https://www.karbonkompozit.com.tr/tr",
+    "image": "https://www.karbonkompozit.com.tr/share-image?title=Karbon+Fiber+ve+CTP+Kompozit+%C3%9Cretimi&locale=tr&page=%2F&design=product-collage-v1",
+    "size": [
+      1200,
+      630
+    ],
+    "status": 200,
+    "matches_verified_candidate": true
+  },
+  {
+    "page": "https://www.karbonkompozit.com.tr/en",
+    "image": "https://www.karbonkompozit.com.tr/share-image?title=Carbon+Fiber+and+FRP+Manufacturing&locale=en&page=%2F&design=product-collage-v1",
+    "size": [
+      1200,
+      630
+    ],
+    "status": 200,
+    "matches_verified_candidate": true
+  }
+]

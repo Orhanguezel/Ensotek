@@ -1,0 +1,16 @@
+Hamdi selam, Önder'in (OND) teklifindeki STL dosyaları gelmiş, ekte iki dosya var:
+
+• KUTU.stl – ana karkas gövde (~198 x 198 x 140 mm)
+• KAPAK.stl – kapak (~201 x 200 x 13 mm)
+
+Formdaki diğer bilgiler (WhatsApp bildiriminde görünmüyordu):
+• Adet: 1 numune, sonra yılda 20 adet
+• Termin: 2 hafta
+• Malzeme: CTP
+• Renk: Metalik Gri / Gümüş Gri, RAL 7001
+• Not: Gövde ve kapak bağlantı elemanlarıyla birleşecek; dış köşelere ovallik verilebilir, iç detaylar aynı kalacak.
+
+Önder: 0537 487 92 82 · onder.orby@gmail.com
+Teklif no: ENS-2026-0014
+
+Dosyaların gelmemesi sistem tarafındaydı, düzelttim. Bundan sonra eklerin linkleri bildirimde de geliyor, admin panelinde teklif detayında "Ekler" bölümünden indirilebiliyor.

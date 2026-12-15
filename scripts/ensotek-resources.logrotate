@@ -1,0 +1,9 @@
+/var/log/ensotek-resources/resources.jsonl {
+    daily
+    maxsize 10M
+    rotate 14
+    compress
+    missingok
+    notifempty
+    create 0600 root root
+}

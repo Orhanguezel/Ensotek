@@ -1,5 +1,39 @@
 # Canlı runtime kabulü — 10 Eylül 2026
 
+## 15 Kasım 2026 işletim güncellemesi
+
+- Kullanıcı kararıyla dört bağımsız site admin paneli durduruldu ve PM2 açılış
+  listesinden çıkarıldı: `ensotek-admin-panel`, `ensotek-com-tr-admin-panel`,
+  `kuhlturm-admin-panel`, `kompozit-admin-panel`. Aşağıdaki tarihsel tablodaki
+  admin portları artık dinlemiyor. ERP paneli ve beş backend çalışmaya devam eder.
+- `panel.ensotek.de/` ve diğer üç sitenin `/admin` adresleri ERP'nin
+  `/web/<site_key>` ekranına geçici 302 ile yönlenir. API yolları korunur.
+  Dört site için ERP köprüsünden servis hesabıyla ürün okuması doğrulandı;
+  tüm yazma ekranlarının uçtan uca kabulü bu işlem kapsamında yapılmadı.
+- Kullanıcı yalnız ülke tespitini seçti. Beş backend'in sunucuya ait `.env`
+  dosyasındaki `GEODATADIR`, `/var/lib/ensotek/geoip-country/<site>` dizinine
+  gider. Burada kurulu paketin ülke dosyalarına bağlantılar vardır; şehir verisi
+  silinmedi. IPv4/IPv6 ülke tespiti doğrulandı. Tekrar kurulum:
+  `scripts/configure-country-geoip.py <site> --apply`, ardından yalnız ilgili
+  backend'i sırayla yeniden başlatıp sağlık/ülke kontrolü yap.
+- 2 GiB `/swapfile` etkin ve `/etc/fstab` ile kalıcıdır.
+- TR frontend ve ERP panelinde PM2 artık doğrudan Next sürecini izler;
+  DE frontend standalone Node başlangıcı kullanır. Bellek eşikleri sırasıyla
+  450/800/450 MiB'dir. Çalıştırılabilir dosya değişirken eski PM2 tanımı
+  silinip yenisi oluşturulmalıdır; `startOrRestart` eski dosya yolunu tutabilir.
+- `ensotek-resource-snapshot.timer` her dakika CPU/RSS/PSS ve kullanılabilir
+  belleği yerel `/var/log/ensotek-resources/resources.jsonl` dosyasına kaydeder.
+  Dosya root erişimlidir; logrotate 14 kopya saklar. Bu ölçüm servisleri yeniden
+  başlatmaz ve dışarıya veri göndermez.
+- Geri dönüş dosyaları (ortam dosyaları dahil, özel):
+  `/var/backups/ensotek-resources-20261115-admin-stop/`. Bunları sohbet veya
+  Git'e taşıma. Nginx geri dönüşünde ilgili orijinal dosyayı yerine koy,
+  `nginx -t` ile kontrol et ve reload yap. Paneli tekrar açmak için özel
+  `dump.pm2.before` içindeki yalnız o panelin tanımını kullan; tüm eski dump'ı
+  geri yüklemek diğer iyileştirmeleri ve güncel süreç listesini de geri alır.
+
+## 10 Eylül tarihsel kabul kaydı
+
 Sunucu `vps-Ensotek`, kök `/var/www/Ensotek`. Kaynak düzeltmelerinde native backend `dist` dosyaları ve çalışan süreç birlikte doğrulanır; yalnız TS dosyasını kopyalamak deploy değildir.
 
 | Proje | Veritabanı | API / PM2 | Frontend / PM2 | Admin |

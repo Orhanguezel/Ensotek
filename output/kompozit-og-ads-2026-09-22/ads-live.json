@@ -1,0 +1,1426 @@
+{
+  "fetchedAt": "2026-09-22T10:57:27.952Z",
+  "tenant": "moe-kompozit-4de92704",
+  "customerId": "6966050193",
+  "campaignId": "24282233701",
+  "period": [
+    "2026-08-23",
+    "2026-09-21"
+  ],
+  "queries": {
+    "images": {
+      "query": "SELECT campaign.id, ad_group.id, ad_group_asset.resource_name, ad_group_asset.primary_status, asset.policy_summary.approval_status, ad_group_asset.asset, ad_group_asset.status, ad_group_asset.field_type FROM ad_group_asset WHERE campaign.id=24282233701 AND ad_group_asset.field_type='AD_IMAGE'",
+      "status": 200,
+      "rows": [
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128161"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/200469999557~423942128161~AD_IMAGE",
+            "asset": "customers/6966050193/assets/423942128161",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "PENDING"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128293"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/200469999557~423942128293~AD_IMAGE",
+            "asset": "customers/6966050193/assets/423942128293",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "PENDING"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/424024944891"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/200469999557~424024944891~AD_IMAGE",
+            "asset": "customers/6966050193/assets/424024944891",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "PENDING"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/424024945035"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/200469999557~424024945035~AD_IMAGE",
+            "asset": "customers/6966050193/assets/424024945035",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "PENDING"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/418492095620"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/206056151888~418492095620~AD_IMAGE",
+            "asset": "customers/6966050193/assets/418492095620",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "ELIGIBLE"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/419062510853"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/206056151888~419062510853~AD_IMAGE",
+            "asset": "customers/6966050193/assets/419062510853",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "ELIGIBLE"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/423942128569"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/206056151888~423942128569~AD_IMAGE",
+            "asset": "customers/6966050193/assets/423942128569",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "PENDING"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/418601302369"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/206056151968~418601302369~AD_IMAGE",
+            "asset": "customers/6966050193/assets/418601302369",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "ELIGIBLE"
+          }
+        },
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "id": "24282233701"
+          },
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "asset": {
+            "resourceName": "customers/6966050193/assets/419062372463"
+          },
+          "adGroupAsset": {
+            "resourceName": "customers/6966050193/adGroupAssets/206056151968~419062372463~AD_IMAGE",
+            "asset": "customers/6966050193/assets/419062372463",
+            "fieldType": "AD_IMAGE",
+            "status": "ENABLED",
+            "primaryStatus": "ELIGIBLE"
+          }
+        }
+      ]
+    },
+    "campaign": {
+      "query": "SELECT campaign.id, campaign.name, campaign.status, campaign.primary_status, campaign.primary_status_reasons, campaign.advertising_channel_type, campaign.bidding_strategy_type, campaign.network_settings.target_search_network, campaign.network_settings.target_content_network, campaign.geo_target_type_setting.positive_geo_target_type, campaign_budget.amount_micros FROM campaign WHERE campaign.id=24282233701",
+      "status": 200,
+      "rows": [
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24282233701",
+            "status": "ENABLED",
+            "advertisingChannelType": "SEARCH",
+            "networkSettings": {
+              "targetSearchNetwork": false,
+              "targetContentNetwork": false
+            },
+            "biddingStrategyType": "MANUAL_CPC",
+            "geoTargetTypeSetting": {
+              "positiveGeoTargetType": "PRESENCE"
+            },
+            "name": "MOE | B2B Teklif | Arama | TR",
+            "id": "24282233701",
+            "primaryStatus": "PENDING",
+            "primaryStatusReasons": [
+              "MOST_ADS_UNDER_REVIEW"
+            ]
+          },
+          "campaignBudget": {
+            "resourceName": "customers/6966050193/campaignBudgets/15888950336",
+            "amountMicros": "300000000"
+          }
+        }
+      ]
+    },
+    "groups": {
+      "query": "SELECT ad_group.resource_name, ad_group.id, ad_group.name, ad_group.status, ad_group.cpc_bid_micros FROM ad_group WHERE campaign.id=24282233701",
+      "status": 200,
+      "rows": [
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "status": "ENABLED",
+            "id": "200469999557",
+            "name": "Kompozit Saksı ve Peyzaj",
+            "cpcBidMicros": "10000000"
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "status": "ENABLED",
+            "id": "206056151888",
+            "name": "Özel CTP ve Kompozit İmalat",
+            "cpcBidMicros": "10000000"
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "status": "ENABLED",
+            "id": "206056151968",
+            "name": "Lunapark Kabin ve Gövde",
+            "cpcBidMicros": "10000000"
+          }
+        }
+      ]
+    },
+    "ads": {
+      "query": "SELECT ad_group.id, ad_group_ad.resource_name, ad_group_ad.status, ad_group_ad.policy_summary.approval_status, ad_group_ad.policy_summary.review_status, ad_group_ad.policy_summary.policy_topic_entries, ad_group_ad.ad.id, ad_group_ad.ad.final_urls, ad_group_ad.ad.responsive_search_ad.headlines, ad_group_ad.ad.responsive_search_ad.descriptions FROM ad_group_ad WHERE campaign.id=24282233701",
+      "status": 200,
+      "rows": [
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupAd": {
+            "resourceName": "customers/6966050193/adGroupAds/200469999557~825591288172",
+            "status": "ENABLED",
+            "ad": {
+              "responsiveSearchAd": {
+                "headlines": [
+                  {
+                    "text": "MOE Kompozit",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Kompozit Saksı İmalatı",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Özel Ölçü CTP Saksılar",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Peyzaj Projelerine Üretim",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Projenize Göre Ölçü ve Renk",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Seri Üretim İçin Teklif Alın",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Cam Elyaf Saksı Üretimi",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Adet ve Ölçü Bilginizi İletin",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ],
+                "descriptions": [
+                  {
+                    "text": "Peyzaj projelerine özel kompozit saksı üretimi. Ölçü, renk ve adet için teklif alın.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Numune, yüzey ve kullanım koşullarına göre CTP saksı üretimini birlikte planlayalım.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ]
+              },
+              "resourceName": "customers/6966050193/ads/825591288172",
+              "id": "825591288172",
+              "finalUrls": [
+                "https://www.karbonkompozit.com.tr/tr/solutions/solution-planters"
+              ]
+            },
+            "policySummary": {
+              "reviewStatus": "REVIEWED",
+              "approvalStatus": "APPROVED"
+            }
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupAd": {
+            "resourceName": "customers/6966050193/adGroupAds/206056151888~825672787805",
+            "status": "ENABLED",
+            "ad": {
+              "responsiveSearchAd": {
+                "headlines": [
+                  {
+                    "text": "MOE Kompozit",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Özel CTP İmalatı",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Çizime Göre Kompozit Üretim",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Kompozit Parça Üretimi",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Numuneden Seri Üretime",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Projeniz İçin Teklif Alın",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Cam Elyaf Kompozit Üretimi",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Ölçü ve Adet Bilginizi İletin",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ],
+                "descriptions": [
+                  {
+                    "text": "Teknik çizim, numune ve adet bilginizi paylaşın. Projenize özel üretimi değerlendirelim.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "CTP ve kompozit parça ihtiyaçlarınız için MOE Kompozit ile teklif sürecini başlatın.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ]
+              },
+              "resourceName": "customers/6966050193/ads/825672787805",
+              "id": "825672787805",
+              "finalUrls": [
+                "https://www.karbonkompozit.com.tr/tr/solutions/solution-custom-b2b"
+              ]
+            },
+            "policySummary": {
+              "reviewStatus": "REVIEWED",
+              "approvalStatus": "APPROVED"
+            }
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupAd": {
+            "resourceName": "customers/6966050193/adGroupAds/206056151968~825549518868",
+            "status": "ENABLED",
+            "ad": {
+              "responsiveSearchAd": {
+                "headlines": [
+                  {
+                    "text": "MOE Kompozit",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Lunapark Kabini İmalatı",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Kompozit Kabin ve Gövdeler",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Çarpışan Oto Kabinleri",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Projeye Özel CTP Parçalar",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Kabin ve Oturak Üretimi",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Teknik Çiziminizi Paylaşın",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Projeniz İçin Teklif Alın",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ],
+                "descriptions": [
+                  {
+                    "text": "Lunapark projeleri için kompozit kabin, oturak ve dış gövde üretimi. Teklif isteyin.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  },
+                  {
+                    "text": "Ölçü, adet, renk ve çizim bilginizi paylaşın. Projenize uygun üretimi değerlendirelim.",
+                    "assetPerformanceLabel": "PENDING",
+                    "policySummaryInfo": {
+                      "reviewStatus": "REVIEWED",
+                      "approvalStatus": "APPROVED"
+                    }
+                  }
+                ]
+              },
+              "resourceName": "customers/6966050193/ads/825549518868",
+              "id": "825549518868",
+              "finalUrls": [
+                "https://www.karbonkompozit.com.tr/tr/products/lunapark-oyuncaklari-kabini"
+              ]
+            },
+            "policySummary": {
+              "reviewStatus": "REVIEWED",
+              "approvalStatus": "APPROVED"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "query": "SELECT ad_group.id, ad_group_criterion.resource_name, ad_group_criterion.status, ad_group_criterion.approval_status, ad_group_criterion.negative, ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type FROM ad_group_criterion WHERE campaign.id=24282233701 AND ad_group_criterion.type='KEYWORD'",
+      "status": 200,
+      "rows": [
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~325251572105",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "ctp saksı imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~869722418874",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "ctp saksı imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~869722419074",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "fiberglas saksı imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~1212393301815",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "fiberglas saksı imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234570855",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "kompozit saksı üreticisi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234570895",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "kompozit saksı üreticisi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234571095",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "özel ölçü kompozit saksı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234571135",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "özel ölçü kompozit saksı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234571175",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "toptan kompozit saksı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/200469999557",
+            "id": "200469999557"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/200469999557~2502234571335",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "toptan kompozit saksı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~334357753906",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "polyester kalıp imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~412525681329",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "fiberglas imalat"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~458109433591",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "polyester kalıp imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~678546100545",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "kompozit parça üretimi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~916370360153",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "kompozit parça üretimi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~1258058672835",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "ctp imalat"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~1863069902564",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "ctp imalat"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~1930088854018",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "fiberglas imalat"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2496784633130",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "özel kompozit üretim"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2500477584689",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "ctp kalıp imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2500477584849",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "ctp kalıp imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2500518318949",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "özel kompozit üretim"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2502469294073",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "kompozit model imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151888",
+            "id": "206056151888"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151888~2502469294233",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "kompozit model imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2500745201199",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "ctp lunapark kabini"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2500745205799",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "ctp lunapark kabini"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2502469294273",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "lunapark gövde imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2502469294313",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "lunapark gövde imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535324",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "lunapark kabini imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535364",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "lunapark kabini imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535404",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "çarpışan oto kabini"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535604",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "çarpışan oto kabini"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535644",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "lunapark kompozit parça"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535804",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "lunapark kompozit parça"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642535844",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "ctp oyuncak gövdesi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642536044",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "lunapark koltuk imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642537724",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "PHRASE",
+              "text": "ctp oyuncak gövdesi"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        },
+        {
+          "adGroup": {
+            "resourceName": "customers/6966050193/adGroups/206056151968",
+            "id": "206056151968"
+          },
+          "adGroupCriterion": {
+            "resourceName": "customers/6966050193/adGroupCriteria/206056151968~2529642537764",
+            "status": "ENABLED",
+            "keyword": {
+              "matchType": "EXACT",
+              "text": "lunapark koltuk imalatı"
+            },
+            "approvalStatus": "APPROVED",
+            "negative": false
+          }
+        }
+      ]
+    },
+    "criteria": {
+      "query": "SELECT campaign_criterion.type, campaign_criterion.negative, campaign_criterion.keyword.text, campaign_criterion.location.geo_target_constant, campaign_criterion.language.language_constant FROM campaign_criterion WHERE campaign.id=24282233701",
+      "status": 200,
+      "rows": [
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~1037",
+            "type": "LANGUAGE",
+            "language": {
+              "languageConstant": "languageConstants/1037"
+            },
+            "negative": false
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~2792",
+            "type": "LOCATION",
+            "location": {
+              "geoTargetConstant": "geoTargetConstants/2792"
+            },
+            "negative": false
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~30000",
+            "type": "DEVICE",
+            "negative": false
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~30001",
+            "type": "DEVICE",
+            "negative": false
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~30002",
+            "type": "DEVICE",
+            "negative": false
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~102954442",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "maaş"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~132642129",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "iş ilanları"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~501231631",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "staj"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~2085319873",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "iş başvurusu"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~309174754520",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "endüstriyel mutfak"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~1650662484131",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "lunapark bileti"
+            },
+            "negative": true
+          }
+        },
+        {
+          "campaignCriterion": {
+            "resourceName": "customers/6966050193/campaignCriteria/24282233701~2500518322749",
+            "type": "KEYWORD",
+            "keyword": {
+              "text": "lunapark giriş ücreti"
+            },
+            "negative": true
+          }
+        }
+      ]
+    },
+    "old": {
+      "query": "SELECT campaign.id, campaign.status, campaign_budget.amount_micros FROM campaign WHERE campaign.id=24230621899",
+      "status": 200,
+      "rows": [
+        {
+          "campaign": {
+            "resourceName": "customers/6966050193/campaigns/24230621899",
+            "status": "PAUSED",
+            "id": "24230621899"
+          },
+          "campaignBudget": {
+            "resourceName": "customers/6966050193/campaignBudgets/15858655899",
+            "amountMicros": "525140000"
+          }
+        }
+      ]
+    },
+    "goals": {
+      "query": "SELECT campaign_conversion_goal.category, campaign_conversion_goal.origin, campaign_conversion_goal.biddable FROM campaign_conversion_goal WHERE campaign.id=24282233701",
+      "status": 200,
+      "rows": [
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~PAGE_VIEW~GOOGLE_HOSTED",
+            "category": "PAGE_VIEW",
+            "origin": "GOOGLE_HOSTED"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~SUBMIT_LEAD_FORM~WEBSITE",
+            "category": "SUBMIT_LEAD_FORM",
+            "origin": "WEBSITE",
+            "biddable": true
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~GET_DIRECTIONS~GOOGLE_HOSTED",
+            "category": "GET_DIRECTIONS",
+            "origin": "GOOGLE_HOSTED"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~GET_DIRECTIONS~UNKNOWN",
+            "category": "GET_DIRECTIONS",
+            "origin": "UNKNOWN"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~CONTACT~WEBSITE",
+            "category": "CONTACT",
+            "origin": "WEBSITE"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~CONTACT~GOOGLE_HOSTED",
+            "category": "CONTACT",
+            "origin": "GOOGLE_HOSTED"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~CONTACT~UNKNOWN",
+            "category": "CONTACT",
+            "origin": "UNKNOWN"
+          }
+        },
+        {
+          "campaignConversionGoal": {
+            "resourceName": "customers/6966050193/campaignConversionGoals/24282233701~ENGAGEMENT~GOOGLE_HOSTED",
+            "category": "ENGAGEMENT",
+            "origin": "GOOGLE_HOSTED"
+          }
+        }
+      ]
+    },
+    "customer": {
+      "query": "SELECT customer.id, customer.status, customer.auto_tagging_enabled FROM customer",
+      "status": 200,
+      "rows": [
+        {
+          "customer": {
+            "resourceName": "customers/6966050193",
+            "id": "6966050193",
+            "autoTaggingEnabled": true,
+            "status": "ENABLED"
+          }
+        }
+      ]
+    },
+    "billing": {
+      "query": "SELECT billing_setup.status FROM billing_setup",
+      "status": 200,
+      "rows": [
+        {
+          "billingSetup": {
+            "resourceName": "customers/6966050193/billingSetups/8571153627",
+            "status": "APPROVED"
+          }
+        }
+      ]
+    }
+  }
+}

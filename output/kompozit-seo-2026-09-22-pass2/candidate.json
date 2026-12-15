@@ -1,0 +1,128 @@
+[
+  {
+    "path": "/tr",
+    "guide_words": 0,
+    "images": 30,
+    "missing_dimensions": [],
+    "faq_graphs": 0
+  },
+  {
+    "path": "/tr/products",
+    "guide_words": 146,
+    "images": 29,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/solutions",
+    "guide_words": 144,
+    "images": 21,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/references",
+    "guide_words": 146,
+    "images": 17,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/gallery",
+    "guide_words": 139,
+    "images": 20,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/blog",
+    "guide_words": 143,
+    "images": 21,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/about",
+    "guide_words": 143,
+    "images": 17,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/contact",
+    "guide_words": 143,
+    "images": 17,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/tr/offer",
+    "guide_words": 145,
+    "images": 17,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en",
+    "guide_words": 0,
+    "images": 24,
+    "missing_dimensions": [],
+    "faq_graphs": 0
+  },
+  {
+    "path": "/en/products",
+    "guide_words": 165,
+    "images": 23,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/solutions",
+    "guide_words": 161,
+    "images": 15,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/references",
+    "guide_words": 175,
+    "images": 11,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/gallery",
+    "guide_words": 163,
+    "images": 14,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/blog",
+    "guide_words": 168,
+    "images": 15,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/about",
+    "guide_words": 164,
+    "images": 11,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/contact",
+    "guide_words": 162,
+    "images": 11,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  },
+  {
+    "path": "/en/offer",
+    "guide_words": 162,
+    "images": 11,
+    "missing_dimensions": [],
+    "faq_graphs": 1
+  }
+]

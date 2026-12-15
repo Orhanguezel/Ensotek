@@ -1,0 +1,93 @@
+{
+  "id": "7ea4cc6a-45ef-11f1-9216-d2e8d4badcde",
+  "key": "kompozit__seo_pages",
+  "locale": "tr",
+  "value": {
+    "blog": {
+      "title": "Blog — Kompozit Mühendislik ve Üretim Notları",
+      "no_index": false,
+      "og_image": "",
+      "description": "Karbon fiber, CTP, cam elyaf, kalıplama, yüzey kalitesi ve kompozit sektör uygulamaları hakkında teknik blog içerikleri."
+    },
+    "home": {
+      "title": "Karbon Fiber, CTP ve Cam Elyaf Kompozit Üretimi",
+      "no_index": false,
+      "og_image": "",
+      "description": "MOE Kompozit; karbon fiber, CTP ve cam elyaf üretiminde numune, mühendislik ve seri üretim desteği sunan B2B kompozit markasıdır."
+    },
+    "about": {
+      "title": "Hakkımızda",
+      "no_index": false,
+      "og_image": "",
+      "description": "MOE Kompozit'in Ensotek mühendislik birikimiyle karbon fiber, CTP ve cam elyaf projelerinde nasıl çalıştığını keşfedin."
+    },
+    "legal": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "offer": {
+      "title": "Teklif Talebi — Kompozit Teklif, Uygunluk ve Termin",
+      "no_index": false,
+      "og_image": "",
+      "description": "Kompozit projeniz için ürün kategorisi, sektör, miktar, termin ve teknik dosyalarla hızlı B2B teklif talebi oluşturun."
+    },
+    "contact": {
+      "title": "İletişim — Numune ve Teklif İçin Teknik İletişim",
+      "no_index": false,
+      "og_image": "",
+      "description": "Karbon fiber, CTP ve cam elyaf projeniz için teknik uygunluk, numune, termin ve teklif görüşmesi yapmak üzere bize ulaşın."
+    },
+    "gallery": {
+      "title": "Galeri — Kompozit Üretim ve Proje Görselleri",
+      "no_index": false,
+      "og_image": "",
+      "description": "Kompozit üretim tesisi, kalıplama, montaj, ürün detayları ve tamamlanan proje görsellerini MOE Kompozit galerisinde inceleyin."
+    },
+    "products": {
+      "title": "Ürünlerimiz — Karbon Fiber, CTP ve Cam Elyaf Parçalar",
+      "no_index": false,
+      "og_image": "",
+      "description": "Karbon fiber, CTP ve cam elyaf kompozit ürünleri; hafiflik, dayanım, yüzey kalitesi ve tekrarlanabilir B2B üretim için inceleyin."
+    },
+    "blog-post": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "solutions": {
+      "title": "Çözümler",
+      "no_index": false,
+      "og_image": "",
+      "description": "Saksı, tank, defin grubu ve özel B2B kompozit imalat çözümlerinde malzeme seçimi, üretim disiplini ve teklif adımlarını görün."
+    },
+    "references": {
+      "title": "Referanslar — Kurumsal İş Birliği ve Teslim Disiplini",
+      "no_index": false,
+      "og_image": "",
+      "description": "MOE Kompozit referansları; kurumsal iş birlikleri, uygulama tipleri ve tekrarlanabilir kompozit üretim disiplinini özetler."
+    },
+    "gallery-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "product-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    },
+    "solution-detail": {
+      "title": "",
+      "no_index": false,
+      "og_image": "",
+      "description": ""
+    }
+  },
+  "created_at": "2026-05-02T06:23:54.942Z",
+  "updated_at": "2026-05-05T16:14:50.528Z"
+}
