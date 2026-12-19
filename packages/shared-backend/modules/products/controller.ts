@@ -6,6 +6,7 @@ import type { FastifyRequest, FastifyReply } from 'fastify';
 import { and, asc, desc, eq, like, ne, sql } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 
+import { localizedImageAlts } from './product-content';
 import { db } from '../../db/client';
 import { products, productFaqs, productSpecs, product_reviews, productI18n } from './schema';
 import { categories, categoryI18n } from '../categories/schema';
@@ -477,7 +478,7 @@ export const getProductById: RouteHandler = async (req, reply) => {
  */
 export const getProductBySlug: RouteHandler<{
   Params: { slug: string };
-  Querystring: { locale?: string; item_type?: ItemType };
+  Querystring: { locale?: string; item_type?: ItemType; include_image_alts?: string };
 }> = async (req, reply) => {
   const { slug } = req.params;
   const requestedLocale = normalizeLocaleFromString(req.query?.locale, 'de');
@@ -504,6 +505,8 @@ export const getProductBySlug: RouteHandler<{
   }
 
   const productId = baseHit[0].product_id;
+  const altFields = async (locale: string, images: string[]) => req.query.include_image_alts === '1'
+    ? { image_alts: await localizedImageAlts(productId, locale, images) } : {};
 
   // helper: fetch one locale detail (must exist in that locale)
   const fetchLocale = async (loc: string) => {
@@ -617,6 +620,7 @@ export const getProductBySlug: RouteHandler<{
     return reply.send(
       publicProductJson({
         ...normalized0,
+        ...await altFields(anyRow[0].i.locale, normalized0.images),
         locale: anyRow[0].i.locale, // gerçek dönen locale
         category: null,
         sub_category: null,
@@ -631,6 +635,7 @@ export const getProductBySlug: RouteHandler<{
   return reply.send(
     publicProductJson({
       ...normalized,
+      ...await altFields(usedLocale, normalized.images),
       // response locale: hangi locale içeriği döndüysek onu belirtmek daha doğru
       locale: usedLocale,
       category: hit.c,

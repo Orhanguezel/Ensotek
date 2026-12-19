@@ -2,6 +2,7 @@
 // FILE: src/modules/products/admin.controller.ts
 // =============================================================
 import type { RouteHandler } from 'fastify';
+import { applyContent, linkImages, revision } from './product-content';
 import { db } from '../../db/client';
 import { z } from 'zod';
 import { and, asc, desc, eq, inArray, like, sql } from 'drizzle-orm';
@@ -156,7 +157,13 @@ export const adminGetProduct: RouteHandler = async (req, reply) => {
   }
 
   const { p, i, category_name } = rows[0];
-  return reply.send(normalizeProduct({ ...p, ...(i ?? {}), category_name }));
+  const product = normalizeProduct({ ...p, ...(i ?? {}), category_name });
+  if (i && (req.query as { include_content_revision?: string })?.include_content_revision === '1') {
+    const links = linkImages(product.images, product.storage_image_ids, await urlsForAssets(product.storage_image_ids));
+    return reply.send({ ...product, content_revision: revision(product),
+      gallery_asset_ids: links ? [...links.aligned, ...links.extra] : null });
+  }
+  return reply.send(product);
 };
 
 /* ----------------- CREATE / UPDATE / DELETE ----------------- */
@@ -284,6 +291,11 @@ export const adminUpdateProduct: RouteHandler = async (req, reply) => {
   const { id } = req.params as { id: string };
 
   try {
+    if (req.body && typeof req.body === 'object' && 'content_revision' in req.body) {
+      const result = await applyContent(id, req.body);
+      if (!result) return reply.code(409).send({ error: { message: 'product_or_gallery_changed' } });
+      return reply.send(result);
+    }
     const patch = productUpdateSchema.parse(req.body ?? {}) as any;
 
     const baseLocale =
