@@ -129,6 +129,11 @@ export async function repoUpdateFaq(id: string, data: FaqUpdateInput) {
   }
 }
 
+export async function repoFaqExists(id: string): Promise<boolean> {
+  const [row] = await db.select({ id: supportFaqs.id }).from(supportFaqs).where(eq(supportFaqs.id, id)).limit(1);
+  return Boolean(row);
+}
+
 export async function repoDeleteFaq(id: string) {
   await db.delete(supportFaqs).where(eq(supportFaqs.id, id));
 }

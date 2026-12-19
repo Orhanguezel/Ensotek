@@ -163,6 +163,11 @@ export async function repoUpdateCategory(data: UpdateParams) {
   }
 }
 
+export async function repoCategoryExists(id: string): Promise<boolean> {
+  const [row] = await db.select({ id: categories.id }).from(categories).where(eq(categories.id, id)).limit(1);
+  return Boolean(row);
+}
+
 export async function repoDeleteCategory(id: string) {
   await db.delete(categories).where(eq(categories.id, id));
 }

@@ -11,6 +11,15 @@ export {
   signMultipart,
 } from './controller';
 
+export { publicFormUpload, legacyPublicFormUpload } from './public-upload';
+export { createPublicFormUploadHandler, type PublicUploadDeps } from './public-upload.handler';
+export {
+  PUBLIC_UPLOAD_TARGETS,
+  PUBLIC_UPLOAD_MAX_BYTES,
+  PUBLIC_UPLOAD_EXTENSIONS,
+  PUBLIC_UPLOAD_RATE,
+} from './public-upload.policy';
+
 export {
   adminListAssets,
   adminGetAsset,

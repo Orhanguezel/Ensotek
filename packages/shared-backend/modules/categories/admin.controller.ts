@@ -10,6 +10,7 @@ import {
 import {
   repoListCategories,
   repoGetCategoryById,
+  repoCategoryExists,
   repoCreateCategory,
   repoUpdateCategory,
   repoDeleteCategory,
@@ -67,11 +68,10 @@ export async function adminUpdateCategory(req: FastifyRequest, reply: FastifyRep
   try {
     const { id } = req.params as { id: string };
     const data = updateCategorySchema.parse(req.body ?? {});
-    const existing = await repoGetCategoryById(id, data.locale);
-    if (!existing) return sendNotFound(reply);
+    if (!(await repoCategoryExists(id))) return sendNotFound(reply);
     await repoUpdateCategory({ ...data, id });
-    const row = await repoGetCategoryById(id, data.locale || existing.locale);
-    return reply.send(row);
+    const row = await repoGetCategoryById(id, data.locale);
+    return reply.send(row ?? { id, ok: true });
   } catch (e) {
     return handleRouteError(reply, req, e, 'admin_category_update');
   }
@@ -81,8 +81,7 @@ export async function adminUpdateCategory(req: FastifyRequest, reply: FastifyRep
 export async function adminDeleteCategory(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    const existing = await repoGetCategoryById(id);
-    if (!existing) return sendNotFound(reply);
+    if (!(await repoCategoryExists(id))) return sendNotFound(reply);
     await repoDeleteCategory(id);
     return reply.send({ ok: true });
   } catch (e) {
@@ -108,12 +107,11 @@ export async function adminReorderCategories(req: FastifyRequest, reply: Fastify
 export async function adminToggleCategoryActive(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    const body = req.body as { is_active?: unknown };
-    const existing = await repoGetCategoryById(id);
-    if (!existing) return sendNotFound(reply);
+    const body = req.body as { is_active?: unknown; locale?: string };
+    if (!(await repoCategoryExists(id))) return sendNotFound(reply);
     await repoToggleCategoryActive(id, toBool(body.is_active));
-    const row = await repoGetCategoryById(id);
-    return reply.send(row);
+    const row = await repoGetCategoryById(id, body.locale);
+    return reply.send(row ?? { id, ok: true });
   } catch (e) {
     return handleRouteError(reply, req, e, 'admin_category_toggle_active');
   }
@@ -123,12 +121,11 @@ export async function adminToggleCategoryActive(req: FastifyRequest, reply: Fast
 export async function adminToggleCategoryFeatured(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    const body = req.body as { is_featured?: unknown };
-    const existing = await repoGetCategoryById(id);
-    if (!existing) return sendNotFound(reply);
+    const body = req.body as { is_featured?: unknown; locale?: string };
+    if (!(await repoCategoryExists(id))) return sendNotFound(reply);
     await repoToggleCategoryFeatured(id, toBool(body.is_featured));
-    const row = await repoGetCategoryById(id);
-    return reply.send(row);
+    const row = await repoGetCategoryById(id, body.locale);
+    return reply.send(row ?? { id, ok: true });
   } catch (e) {
     return handleRouteError(reply, req, e, 'admin_category_toggle_featured');
   }
@@ -138,12 +135,11 @@ export async function adminToggleCategoryFeatured(req: FastifyRequest, reply: Fa
 export async function adminSetCategoryImage(req: FastifyRequest, reply: FastifyReply) {
   try {
     const { id } = req.params as { id: string };
-    const body = req.body as { asset_id?: string | null; alt?: string | null };
-    const existing = await repoGetCategoryById(id);
-    if (!existing) return sendNotFound(reply);
+    const body = req.body as { asset_id?: string | null; alt?: string | null; locale?: string };
+    if (!(await repoCategoryExists(id))) return sendNotFound(reply);
     await repoSetCategoryImage(id, body.asset_id ?? null, body.alt ?? null);
-    const row = await repoGetCategoryById(id);
-    return reply.send(row);
+    const row = await repoGetCategoryById(id, body.locale);
+    return reply.send(row ?? { id, ok: true });
   } catch (e) {
     return handleRouteError(reply, req, e, 'admin_category_set_image');
   }

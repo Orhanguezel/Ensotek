@@ -39,15 +39,28 @@ import {
   clearAuthCookies,
   issueTokens,
   verifyPasswordSmart,
-  parseAdminEmailAllowlist,
   ACCESS_MAX_AGE,
 } from './helpers';
 
-const adminEmails = parseAdminEmailAllowlist();
+/**
+ * Imzasiz kayit yalniz `AUTH_PUBLIC_SIGNUP_ENABLED=1` ile acilir (varsayilan kapali).
+ * Kayit e-postayi dogrulamadigi icin acik oldugunda da yalniz `user` rolu verir:
+ * istekteki rol ve AUTH_ADMIN_EMAILS listesi yukseltme yapmaz. Yonetici hesabi
+ * panelden ya da seed ile acilir.
+ */
+export const PUBLIC_SIGNUP_ROLE: Role = 'user';
+
+export function publicSignupEnabled(raw: string | undefined = process.env.AUTH_PUBLIC_SIGNUP_ENABLED): boolean {
+  return ['1', 'true', 'yes', 'on'].includes(String(raw ?? '').trim().toLowerCase());
+}
 
 /** POST /auth/signup */
 export async function signup(req: FastifyRequest, reply: FastifyReply) {
   try {
+    if (!publicSignupEnabled()) {
+      req.log.warn({ event: 'auth_signup_disabled' }, 'auth_signup_disabled');
+      return reply.status(403).send({ error: { code: 'signup_disabled', message: 'signup_disabled' } });
+    }
     const parsed = signupBody.safeParse(req.body);
     if (!parsed.success) return reply.status(400).send({ error: { message: 'invalid_body' } });
 
@@ -55,7 +68,6 @@ export async function signup(req: FastifyRequest, reply: FastifyReply) {
     const meta = (parsed.data.options?.data ?? {}) as Record<string, unknown>;
     const full_name = (parsed.data.full_name ?? (typeof meta['full_name'] === 'string' ? meta['full_name'] : undefined)) || undefined;
     const phone = (parsed.data.phone ?? (typeof meta['phone'] === 'string' ? meta['phone'] : undefined)) || undefined;
-    const requestedRole = meta['role'] === 'editor' ? 'editor' : 'admin';
     const rulesAccepted = parsed.data.rules_accepted === true;
 
     const exists = await repoGetUserByEmail(email);
@@ -65,9 +77,8 @@ export async function signup(req: FastifyRequest, reply: FastifyReply) {
     const password_hash = await argonHash(password);
     await repoCreateUser({ id, email, password_hash, full_name, phone, rules_accepted_at: rulesAccepted ? new Date() : undefined });
 
-    const isAdmin = adminEmails.has(email.toLowerCase());
-    // These public sites use the existing non-privileged DB role; request metadata cannot elevate it.
-    const assignedRole: Role = process.env.AUTH_PUBLIC_SIGNUP_ROLE === 'user' ? 'user' : isAdmin ? 'admin' : requestedRole;
+    // Istek metadata'si, env ve allowlist rolu yukseltemez (bkz. PUBLIC_SIGNUP_ROLE).
+    const assignedRole: Role = PUBLIC_SIGNUP_ROLE;
     await repoAssignRole(id, assignedRole);
     await repoEnsureProfileRow(id, { full_name: full_name ?? null, phone: phone ?? null });
 

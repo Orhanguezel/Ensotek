@@ -7,6 +7,7 @@ import { v2 as cloudinary } from "cloudinary";
 import { env } from "../../core/env";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
+import { resolveInsideRoot } from "./upload-path";
 import {
   getStorageSettings,
   type StorageSettings,
@@ -121,6 +122,11 @@ function resolveLocalRoot(configuredRoot?: string | null): string {
   return path.resolve(raw);
 }
 
+/** Yerel surucunun gecerli kok dizini (site_settings, sonra env, sonra cwd/uploads). */
+export function localStorageRoot(cfg?: Pick<Cfg, "localRoot"> | null): string {
+  return resolveLocalRoot(cfg?.localRoot || env.LOCAL_STORAGE_ROOT);
+}
+
 function guessExt(mime?: string): string {
   if (!mime) return "";
   const m = mime.toLowerCase();
@@ -158,8 +164,8 @@ async function uploadLocal(cfg: Cfg, buffer: Buffer, opts: UpOpts): Promise<Uplo
 
   const relativePath = folder ? `${folder}/${baseName}` : baseName;
 
-  let absDir = path.join(root, folder || ".");
-  let absFile = path.join(root, relativePath);
+  let absDir = resolveInsideRoot(root, folder || ".");
+  let absFile = resolveInsideRoot(root, relativePath);
 
   try {
     await fs.mkdir(absDir, { recursive: true });
@@ -167,8 +173,8 @@ async function uploadLocal(cfg: Cfg, buffer: Buffer, opts: UpOpts): Promise<Uplo
     const fsError = typeof err === "object" && err !== null ? (err as FsErrorLike) : {};
     if (fsError.code === "EACCES" || fsError.code === "EPERM") {
       root = fallbackRoot;
-      absDir = path.join(root, folder || ".");
-      absFile = path.join(root, relativePath);
+      absDir = resolveInsideRoot(root, folder || ".");
+      absFile = resolveInsideRoot(root, relativePath);
       await fs.mkdir(absDir, { recursive: true });
     } else {
       throw err;
@@ -300,7 +306,7 @@ export async function destroyCloudinaryById(
   if (driver === "local") {
     const root = resolveLocalRoot(cfg?.localRoot || env.LOCAL_STORAGE_ROOT);
     const rel = publicId.replace(/^\/+/, "");
-    const abs = path.join(root, rel);
+    const abs = resolveInsideRoot(root, rel);
     try {
       await fs.unlink(abs);
     } catch {
@@ -332,8 +338,8 @@ export async function renameCloudinaryPublicId(
     const root = resolveLocalRoot(cfg?.localRoot || env.LOCAL_STORAGE_ROOT);
     const oldRel = oldPublicId.replace(/^\/+/, "");
     const newRel = newPublicId.replace(/^\/+/, "");
-    const oldAbs = path.join(root, oldRel);
-    const newAbs = path.join(root, newRel);
+    const oldAbs = resolveInsideRoot(root, oldRel);
+    const newAbs = resolveInsideRoot(root, newRel);
 
     await fs.mkdir(path.dirname(newAbs), { recursive: true });
     try {
