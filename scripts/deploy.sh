@@ -26,7 +26,7 @@ revisions=()
 for repo in . "${SITES[@]}"; do
   # Yayına giren yollar; dışındaki kayıtsız değişiklik pakete giremez.
   paths=(backend frontend admin_panel/package.json)
-  [[ "$repo" != . ]] || paths=(.gitignore package.json bun.lock packages scripts)
+  [[ "$repo" != . ]] || paths=(package.json bun.lock packages scripts)
   git -C "$ROOT/$repo" fetch -q origin main
   sha="$(git -C "$ROOT/$repo" rev-parse HEAD)"
   [[ "$sha" == "$(git -C "$ROOT/$repo" rev-parse origin/main)" && -z "$(git -C "$ROOT/$repo" status --porcelain --untracked-files=no -- "${paths[@]}")" ]] ||
@@ -38,7 +38,9 @@ work="$(mktemp -d "$HOME/tmp/ensotek-yayin.XXXXXX")"
 trap 'rm -rf -- "${work:?}"' EXIT
 git init -q "$work"
 git -C "$work" remote add origin ensotek-sites.git
-git -C "$ROOT" archive HEAD .gitignore package.json bun.lock packages scripts | tar -x -C "$work"
+git -C "$ROOT" archive HEAD package.json bun.lock packages scripts | tar -x -C "$work"
+# Kökün .gitignore'u ayrı depo olan siteleri dışlar; işçiye gidecek kaynakta yalnız derleme çıktıları dışlanır.
+printf '%s\n' node_modules/ .next/ dist/ > "$work/.gitignore"
 for site in "${SITES[@]}"; do
   mkdir "$work/$site"
   # Panelin yalnız paket kaydı gider: kök kilit onu çalışma alanı sayar.
