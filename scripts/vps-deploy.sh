@@ -23,6 +23,21 @@ wait200() {
   return 1
 }
 
+# Arka uçların .env'i ülke verisini bu bağlantılardan okur (configure-country-geoip.py); paketin yeri sürümle değişebilir.
+link_geo() { # paketlerin kökü, site, bağlantı dizini
+  local file dir data=""
+  for dir in "$1/$2/backend/node_modules" "$1/node_modules"; do
+    if [[ -f "$dir/geoip-lite/data/geoip-country.dat" ]]; then data="$dir/geoip-lite/data"; break; fi
+  done
+  [[ -n "$data" ]] || { echo "$2: ülke verisi pakette yok" >&2; return 1; }
+  mkdir -p "$3"
+  for file in geoip-country.dat geoip-country6.dat; do ln -sfn "$data/$file" "$3/$file"; done
+}
+link_live_geo() {
+  local site
+  for site in "${REPOS[@]:1}"; do link_geo "$BASE" "$site" "/var/lib/ensotek/geoip-country/$site"; done
+}
+
 # Yeni sürüm kendi bağımlılıklarıyla yan portta açılır, API yanıt kodları canlıyla karşılaştırılır.
 trial=""
 stop_trial() { [[ -z "$trial" ]] || kill "$trial" 2>/dev/null || true; trial=""; }
@@ -38,8 +53,9 @@ dene() {
     if [[ -f "$site/frontend/.env.local" ]]; then cp -p "$site/frontend/.env.local" "$NEW/$site/frontend/"; fi
     ln -sfn "$BASE/$site/backend/.env" "$NEW/$site/backend/.env"
 
+    link_geo "$NEW" "$site" "$NEW/$site/ulke-verisi"
     cd "$NEW/$site/backend"
-    NODE_ENV=production HOST=127.0.0.1 PORT=$((api + 10000)) bun dist/index.js >"$NEW/$site.api.log" 2>&1 9>&- &
+    GEODATADIR="$NEW/$site/ulke-verisi" NODE_ENV=production HOST=127.0.0.1 PORT=$((api + 10000)) bun dist/index.js >"$NEW/$site.api.log" 2>&1 9>&- &
     trial=$!
     wait200 "http://127.0.0.1:$((api + 10000))/api/health" || fail_trial "$site: yeni API açılmadı" "$NEW/$site.api.log"
     for path in "${ENDPOINTS[@]}"; do
@@ -60,14 +76,24 @@ dene() {
   done
 }
 
+# Art arda düşen süreç PM2'de sıra beklerken "restart" onu bulamaz; o durumda durdurulup yeniden açılır.
+restart_one() { pm2 restart "$1" >/dev/null 2>&1 || { pm2 stop "$1" >/dev/null 2>&1 || true; pm2 start "$1" >/dev/null; }; }
+
+# "hepsi": geri dönüşte bir site açılmasa da ötekiler yeniden başlatılır.
 restart_all() {
-  local app site backend api frontend web page
+  local app site backend api frontend web page failed=0
   for app in "${APPS[@]}"; do
     IFS='|' read -r site backend api frontend web page <<<"$app"
-    pm2 restart "$backend" >/dev/null && wait200 "http://127.0.0.1:$api/api/health" || return 1
-    pm2 restart "$frontend" >/dev/null && wait200 "http://127.0.0.1:$web$page" || return 1
-    echo "· $site çalışıyor"
+    if restart_one "$backend" && wait200 "http://127.0.0.1:$api/api/health" &&
+      restart_one "$frontend" && wait200 "http://127.0.0.1:$web$page"; then
+      echo "· $site çalışıyor"
+    else
+      failed=1
+      [[ "${1:-}" == hepsi ]] || break
+      restart_one "$frontend" || true
+    fi
   done
+  return "$failed"
 }
 
 # Sürümle değişen, Git'te olmayan yollar: node_modules dizinleri, arka uç ve ön yüz çıktıları.
@@ -96,7 +122,8 @@ geri() {
   while read -r repo sha; do git -C "$repo" reset -q --keep "$sha"; done <"$OLD/surum"
   touch "$OLD/tasinan"
   swap "$OLD" "$BACK" "$BACK/tasinan" <"$OLD/tasinan"
-  restart_all || { echo "Önceki sürüm yanıt vermedi, hemen bakılmalı" >&2; exit 1; }
+  link_live_geo
+  restart_all hepsi || { echo "Önceki sürüm yanıt vermedi, hemen bakılmalı" >&2; exit 1; }
   cp "$OLD/surum" REVISION
   rm -rf -- /var/www/Ensotek/.geri-alinan /var/www/Ensotek/.onceki
   echo "Önceki sürüme dönüldü"
@@ -106,6 +133,7 @@ uygula() {
   local i app api web page
   for i in "${!REPOS[@]}"; do git -C "${REPOS[$i]}" merge -q --ff-only "${@:i+1:1}"; done
   swap "$NEW" "$OLD" "$OLD/tasinan" <"$OLD/yollar"
+  link_live_geo
   restart_all
   sleep 5
   for app in "${APPS[@]}"; do
