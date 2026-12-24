@@ -16,7 +16,7 @@ MODE="${1:-yayin}"
 case "$MODE" in yayin|--yalniz-dene|--geri) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 2 ;; esac
 [[ "$SERVER" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || { echo "Geçersiz sunucu adı" >&2; exit 2; }
 remote() { ssh -o BatchMode=yes -o ServerAliveInterval=30 "$SERVER" "bash -s -- $*" < "$ROOT/scripts/vps-deploy.sh"; }
-gate() { "$ROOT/../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" >/dev/null; }
+gate() { "$ROOT/../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" "$SERVER" >/dev/null; }
 
 gate
 if [[ "$MODE" == --geri ]]; then remote geri; exit; fi
