@@ -24,9 +24,12 @@ if [[ "$MODE" == --geri ]]; then remote geri; exit; fi
 # Yalnız temiz ve GitHub ile aynı main yayınlanır (K-004).
 revisions=()
 for repo in . "${SITES[@]}"; do
+  # Yayına giren yollar; dışındaki kayıtsız değişiklik pakete giremez.
+  paths=(backend frontend admin_panel/package.json)
+  [[ "$repo" != . ]] || paths=(.gitignore package.json bun.lock packages scripts)
   git -C "$ROOT/$repo" fetch -q origin main
   sha="$(git -C "$ROOT/$repo" rev-parse HEAD)"
-  [[ "$sha" == "$(git -C "$ROOT/$repo" rev-parse origin/main)" && -z "$(git -C "$ROOT/$repo" status --porcelain --untracked-files=no)" ]] ||
+  [[ "$sha" == "$(git -C "$ROOT/$repo" rev-parse origin/main)" && -z "$(git -C "$ROOT/$repo" status --porcelain --untracked-files=no -- "${paths[@]}")" ]] ||
     { echo "$repo: yalnız temiz ve GitHub ile aynı main yayınlanır" >&2; exit 1; }
   revisions+=("$sha")
 done
