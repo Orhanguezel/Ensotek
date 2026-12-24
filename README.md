@@ -22,7 +22,7 @@ Her site projesi kendi git reposu olarak ayrı takip edilir ve **kendi veritaban
 - **Backend:** Fastify 5, Drizzle ORM, MySQL, Bun, Zod
 - **Admin:** Next.js 16, Redux Toolkit, Tailwind CSS v4
 - **Platform:** JWT, Cloudinary, Swagger, i18n
-- **Operasyon:** Docker, Nginx, PM2, GitHub Actions
+- **Operasyon:** Nginx, PM2
 
 ## Komutlar
 
@@ -42,7 +42,6 @@ Her proje kendi klasöründe de çalıştırılabilir; ayrıntılar projenin ken
 - **Domain:** ensotek.de (nginx reverse proxy)
 - Deploy ve PM2 ayrıntıları: [`CLAUDE.md`](CLAUDE.md)
 
-> ⚠️ `.github/workflows/deploy.yml` hâlâ eski flat yapıyı (`backend/`, `de_frontend/`) referans alıyor — VPS yeni yapıya taşınmadan tetiklenmemeli.
 
 ## Dökümantasyon
 

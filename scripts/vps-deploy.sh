@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# scripts/deploy.sh tarafından sunucuda çalıştırılır: dene | gecis <kök ve dört sitenin commit'i> | geri
+export LC_ALL=C
+set -euo pipefail
+export PATH="/usr/local/bin:$PATH"
+readonly BASE=/var/www/Ensotek NEW=/var/www/Ensotek/.yeni OLD=/var/www/Ensotek/.onceki BACK=/var/www/Ensotek/.geri-alinan
+# site|arka uç süreci|arka uç portu|ön yüz süreci|ön yüz portu|ön yüzde açılması gereken sayfa
+APPS=("ensotek_de|ensotek-backend|8086|ensotek-frontend|3011|/en"
+  "ensotek_com_tr|ensotek-com-tr-backend|8087|ensotek-com-tr-frontend|3021|/tr"
+  "kompozit|kompozit-backend|8186|kompozit-frontend|3020|/tr"
+  "kuhlturm|kuhlturm-backend|8089|kuhlturm-frontend|3025|/en")
+REPOS=(. ensotek_de ensotek_com_tr kompozit kuhlturm)
+ENDPOINTS=(products categories services custom_pages custom-pages references faqs sliders site_settings menu_items footer_sections library galleries reviews)
+exec 9>/run/lock/ensotek-deploy.lock
+flock -n 9 || { echo "Başka bir yayın sürüyor" >&2; exit 1; }
+cd "$BASE"
+
+code() { curl -s -o /dev/null -m "${2:-10}" -w '%{http_code}' "$1" || true; }
+wait200() {
+  local i
+  for ((i = 0; i < 45; i++)); do [[ "$(code "$1" 20)" != 200 ]] || return 0; sleep 1; done
+  echo "Yanıt yok: $1" >&2
+  return 1
+}
+
+# Yeni sürüm kendi bağımlılıklarıyla yan portta açılır, API yanıt kodları canlıyla karşılaştırılır.
+trial=""
+stop_trial() { [[ -z "$trial" ]] || kill "$trial" 2>/dev/null || true; trial=""; }
+fail_trial() { stop_trial; echo "$1" >&2; tail -n 25 "$2" >&2; exit 1; }
+dene() {
+  (cd "$NEW" && nice -n 10 bun install --frozen-lockfile >"$NEW/kurulum.log" 2>&1) || fail_trial "Bağımlılıklar kurulamadı" "$NEW/kurulum.log"
+  trap stop_trial EXIT
+  local app site api web page path store live fresh
+  for app in "${APPS[@]}"; do
+    IFS='|' read -r site _ api _ web page <<<"$app"
+    store="$site/frontend/.next/standalone/$site/frontend"
+    if [[ -f "$store/.env.production" ]]; then cp -p "$store/.env.production" "$NEW/$store/"; fi
+    if [[ -f "$site/frontend/.env.local" ]]; then cp -p "$site/frontend/.env.local" "$NEW/$site/frontend/"; fi
+    ln -sfn "$BASE/$site/backend/.env" "$NEW/$site/backend/.env"
+
+    cd "$NEW/$site/backend"
+    NODE_ENV=production HOST=127.0.0.1 PORT=$((api + 10000)) bun dist/index.js >"$NEW/$site.api.log" 2>&1 9>&- &
+    trial=$!
+    wait200 "http://127.0.0.1:$((api + 10000))/api/health" || fail_trial "$site: yeni API açılmadı" "$NEW/$site.api.log"
+    for path in "${ENDPOINTS[@]}"; do
+      live="$(code "http://127.0.0.1:$api/api/$path?limit=2")" fresh="$(code "http://127.0.0.1:$((api + 10000))/api/$path?limit=2")"
+      [[ "$live" == "$fresh" || "$live" == 5* ]] || fail_trial "$site: /api/$path canlıda $live, yenide $fresh" "$NEW/$site.api.log"
+    done
+    stop_trial
+
+    cd "$NEW/$site/frontend"
+    local server=(".next/standalone/$site/frontend/server.js")
+    [[ "$site" != ensotek_com_tr ]] || server=("$NEW/node_modules/next/dist/bin/next" start --port $((web + 10000)))
+    NODE_ENV=production HOSTNAME=127.0.0.1 PORT=$((web + 10000)) node "${server[@]}" >"$NEW/$site.web.log" 2>&1 9>&- &
+    trial=$!
+    wait200 "http://127.0.0.1:$((web + 10000))$page" || fail_trial "$site: yeni site açılmadı" "$NEW/$site.web.log"
+    stop_trial
+    cd "$BASE"
+    echo "· $site denendi"
+  done
+}
+
+restart_all() {
+  local app site backend api frontend web page
+  for app in "${APPS[@]}"; do
+    IFS='|' read -r site backend api frontend web page <<<"$app"
+    pm2 restart "$backend" >/dev/null && wait200 "http://127.0.0.1:$api/api/health" || return 1
+    pm2 restart "$frontend" >/dev/null && wait200 "http://127.0.0.1:$web$page" || return 1
+    echo "· $site çalışıyor"
+  done
+}
+
+# Sürümle değişen, Git'te olmayan yollar: node_modules dizinleri, arka uç ve ön yüz çıktıları.
+paths() {
+  (cd "$1" && find . \( -name .next -o -path ./ERP -o -path './.[a-z]*' -o -name admin_panel \) -prune -o -name node_modules -prune -print)
+  printf './%s/backend/dist\n' "${REPOS[@]:1}"
+  printf './%s/frontend/.next\n' "${REPOS[@]:1}"
+}
+
+# Canlıdaki yol hedefe, kaynaktaki yol canlıya taşınır. Tamamlanan taşımalar kayda yazılır, geri dönüş yalnız onları çevirir.
+swap() {
+  local source="$1" target="$2" record="$3" path
+  while read -r path; do
+    mkdir -p "$target/$(dirname "$path")"
+    if [[ -e "$path" ]]; then mv "$path" "$target/$path"; fi
+    echo "$path" >>"$record"
+    if [[ -e "$source/$path" ]]; then mv "$source/$path" "$path"; fi
+  done
+}
+
+geri() {
+  [[ -f "$OLD/surum" ]] || { echo "Önceki sürüm yok" >&2; exit 1; }
+  local repo sha
+  rm -rf -- /var/www/Ensotek/.geri-alinan
+  mkdir "$BACK"
+  while read -r repo sha; do git -C "$repo" reset -q --keep "$sha"; done <"$OLD/surum"
+  touch "$OLD/tasinan"
+  swap "$OLD" "$BACK" "$BACK/tasinan" <"$OLD/tasinan"
+  restart_all || { echo "Önceki sürüm yanıt vermedi, hemen bakılmalı" >&2; exit 1; }
+  cp "$OLD/surum" REVISION
+  rm -rf -- /var/www/Ensotek/.geri-alinan /var/www/Ensotek/.onceki
+  echo "Önceki sürüme dönüldü"
+}
+
+uygula() {
+  local i app api web page
+  for i in "${!REPOS[@]}"; do git -C "${REPOS[$i]}" merge -q --ff-only "${@:i+1:1}"; done
+  swap "$NEW" "$OLD" "$OLD/tasinan" <"$OLD/yollar"
+  restart_all
+  sleep 5
+  for app in "${APPS[@]}"; do
+    IFS='|' read -r _ _ api _ web page <<<"$app"
+    wait200 "http://127.0.0.1:$api/api/products?limit=2"
+    wait200 "http://127.0.0.1:$web$page"
+  done
+}
+
+gecis() {
+  [[ $# -eq 5 && -d "$NEW/node_modules" ]] || { echo "Önce dene çalışmalı" >&2; exit 2; }
+  local i site images status
+  for i in "${!REPOS[@]}"; do
+    [[ -z "$(git -C "${REPOS[$i]}" status --porcelain --untracked-files=no)" ]] || { echo "${REPOS[$i]}: sunucuda elle değişiklik var" >&2; exit 1; }
+    git -C "${REPOS[$i]}" fetch -q origin main
+    git -C "${REPOS[$i]}" merge-base --is-ancestor HEAD "${@:i+1:1}"
+  done
+  # Açık sayfaların eski parçaları ve hazır görseller yeni sürümde de bulunur; Nginx statik dosyaları okuyabilir.
+  for site in "${REPOS[@]:1}"; do
+    rsync -a --ignore-existing "$site/frontend/.next/static/" "$NEW/$site/frontend/.next/static/"
+    images="$site/frontend/.next/standalone/$site/frontend/.next/cache/images"
+    [[ "$site" != ensotek_com_tr ]] || images="$site/frontend/.next/cache/images"
+    if [[ -d "$images" ]]; then mkdir -p "$NEW/$images"; rsync -a "$images/" "$NEW/$images/"; fi
+    chmod a+rx "$NEW/$site/frontend/.next"
+    chmod -R a+rX "$NEW/$site/frontend/.next/static"
+  done
+  rm -rf -- /var/www/Ensotek/.onceki
+  mkdir "$OLD"
+  for i in "${!REPOS[@]}"; do echo "${REPOS[$i]} $(git -C "${REPOS[$i]}" rev-parse HEAD)"; done >"$OLD/surum"
+  { paths "$BASE"; paths "$NEW"; } | sort -u >"$OLD/yollar"
+  # Alt kabukta çalışır: ilk hatada durur, durumu aşağıda okunur.
+  set +e
+  (set -e; uygula "$@")
+  status=$?
+  set -e
+  if [[ $status != 0 ]]; then echo "Geçiş başarısız, önceki sürüme dönülüyor" >&2; geri; exit 1; fi
+  for i in "${!REPOS[@]}"; do echo "${REPOS[$i]} ${*:i+1:1}"; done >REVISION
+  rm -rf -- /var/www/Ensotek/.yeni
+  echo "Yayınlandı"
+}
+
+case "${1:-}" in dene) dene ;; gecis) shift; gecis "$@" ;; geri) geri ;; *) echo "dene | gecis | geri" >&2; exit 2 ;; esac

@@ -32,14 +32,14 @@ Her site projesi ve `ERP/` kendi git reposudur ve **kendi veritabanına** sahipt
 - **VPS:** `ssh vps-Ensotek` (187.124.8.172, Hostinger, Ubuntu)
 - **Kök dizin:** `/var/www/Ensotek`
 - **Hedef dizin yapısı** (yerel ile birebir aynı):
-  - `/var/www/Ensotek/ensotek_de/{frontend,backend,admin_panel}` — PM2: `ensotek-frontend` (3011), `ensotek-backend` (8086), `ensotek-admin-panel` (3022)
-  - `/var/www/Ensotek/ensotek_com_tr/{frontend,backend,admin_panel}` — PM2: `ensotek-com-tr-frontend` / `-backend` / `-admin-panel`
-  - `/var/www/Ensotek/kompozit/{frontend,backend,admin_panel}` — PM2: `kompozit-frontend` (3020) / `-backend` / `-admin-panel`
-  - `/var/www/Ensotek/kuhlturm/frontend` — PM2: `kuhlturm-frontend`
+  - `/var/www/Ensotek/ensotek_de/{frontend,backend}` — PM2: `ensotek-frontend` (3011), `ensotek-backend` (8086)
+  - `/var/www/Ensotek/ensotek_com_tr/{frontend,backend}` — PM2: `ensotek-com-tr-frontend` / `-backend`
+  - `/var/www/Ensotek/kompozit/{frontend,backend}` — PM2: `kompozit-frontend` (3020) / `-backend`
+  - `/var/www/Ensotek/kuhlturm/{frontend,backend}` — PM2: `kuhlturm-frontend` / `-backend`
   - `/var/www/Ensotek/packages/` — ortak paketler
 - **Domainler:** ensotek.de, ensotek.com.tr, karbonkompozit.com.tr, kuhlturm.com (nginx reverse proxy)
-- **Deploy:** Her proje kendi reposundan deploy edilir. `.github/workflows/deploy.yml` poly-repo modeline göre güncellendi (`workflow_dispatch`).
-- **GitHub Secrets:** `VPS_HOST`, `VPS_USER`, `VPS_KEY`
+- **Yayın:** `DEPLOY_SERVER=vps-Ensotek scripts/deploy.sh`, dört siteyi GitHub `main`'inden birlikte yayınlar. Derleme işçi bilgisayarda yapılır, yeni sürüm sunucuda yan portta denenir, sorun olursa betik önceki sürüme döner. `--yalniz-dene` canlıya dokunmaz, `--geri` bir önceki sürüme döner.
+- **Yönetim:** ERP'den yapılır. `admin_panel` kodu yalnız depoda durur, sunucuya gitmez.
 
 > **10 Eylül 2026:** Dört web projesinin canlı dizinleri poly-repo yapıdadır. Kühlturm API 8089, admin 3023, frontend 3025; bağımsız DB `kuhlturm_live`. Eski flat migration uyarısı geçersizdir. Ayrıntı: `kuhlturm/docs/runtime-isolation-2026-09-10.md`. ERP kapsamı bu web denetiminde yeniden doğrulanmamıştır.
 
