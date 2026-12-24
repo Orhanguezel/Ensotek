@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { patchOf } from "../_shared/patch-schema";
 import { LOCALES } from "../../core/i18n";
 
 export const boolLike = z.union([
@@ -38,6 +39,6 @@ export const footerSectionCreateSchema = z.object({
 
 export type FooterSectionCreateInput = z.infer<typeof footerSectionCreateSchema>;
 
-export const footerSectionUpdateSchema = footerSectionCreateSchema.partial();
+export const footerSectionUpdateSchema = patchOf(footerSectionCreateSchema);
 
 export type FooterSectionUpdateInput = z.infer<typeof footerSectionUpdateSchema>;

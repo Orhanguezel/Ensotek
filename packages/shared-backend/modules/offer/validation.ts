@@ -4,6 +4,7 @@
 // =============================================================
 
 import { z } from 'zod';
+import { patchOf } from '../_shared/patch-schema';
 import { boolLike } from '../_shared';
 
 // Teklif durumları – hem DB hem API için ortak enum
@@ -47,10 +48,10 @@ export const offerRequestBodySchema = z.object({
   subject: z.string().max(255).trim().optional().nullable(),
   message: z.string().optional().nullable(),
 
-  product_id: z.string().uuid().optional().nullable(),
-  service_id: z.string().uuid().optional().nullable(),
+  product_id: z.string().guid().optional().nullable(),
+  service_id: z.string().guid().optional().nullable(),
 
-  form_data: z.record(z.any()).optional().default({}),
+  form_data: z.record(z.string(), z.any()).prefault({}),
 
   consent_marketing: boolLike.optional(),
   consent_terms: boolLike.optional(),
@@ -82,8 +83,8 @@ export const offerListQuerySchema = z.object({
 
   q: z.string().optional(),
   email: z.string().optional(),
-  product_id: z.string().uuid().optional(),
-  service_id: z.string().uuid().optional(),
+  product_id: z.string().guid().optional(),
+  service_id: z.string().guid().optional(),
 
   created_from: z.string().optional(),
   created_to: z.string().optional(),
@@ -124,7 +125,7 @@ export const upsertOfferAdminBodySchema = offerRequestBodySchema.extend({
 
 export type UpsertOfferAdminBody = z.infer<typeof upsertOfferAdminBodySchema>;
 
-export const patchOfferAdminBodySchema = upsertOfferAdminBodySchema.partial();
+export const patchOfferAdminBodySchema = patchOf(upsertOfferAdminBodySchema);
 
 export type PatchOfferAdminBody = z.infer<typeof patchOfferAdminBodySchema>;
 
@@ -133,7 +134,7 @@ export type PatchOfferAdminBody = z.infer<typeof patchOfferAdminBodySchema>;
  * ------------------------------------------------------------- */
 
 export const offerIdParamsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().guid(),
 });
 
 export type OfferIdParams = z.infer<typeof offerIdParamsSchema>;

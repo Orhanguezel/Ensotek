@@ -65,7 +65,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
-            for APP in backend frontend admin_panel; do
+            for APP in backend frontend; do
               if [ -f "$PROJ_DIR/$APP/package.json" ]; then
                 echo "========== $PROJECT/$APP — BUILD =========="
                 cd "$PROJ_DIR/$APP"
@@ -82,9 +82,9 @@ jobs:
 
             echo "========== PM2 RESTART =========="
             case "$PROJECT" in
-              ensotek_de)     PM2_APPS="ensotek-backend ensotek-frontend ensotek-admin-panel" ;;
-              ensotek_com_tr) PM2_APPS="ensotek-com-tr-backend ensotek-com-tr-frontend ensotek-com-tr-admin-panel" ;;
-              kompozit)       PM2_APPS="kompozit-backend kompozit-frontend kompozit-admin-panel" ;;
+              ensotek_de)     PM2_APPS="ensotek-backend ensotek-frontend" ;;
+              ensotek_com_tr) PM2_APPS="ensotek-com-tr-backend ensotek-com-tr-frontend" ;;
+              kompozit)       PM2_APPS="kompozit-backend kompozit-frontend" ;;
               kuhlturm)       PM2_APPS="kuhlturm-frontend" ;;
               *)              PM2_APPS="" ;;
             esac

@@ -26,5 +26,13 @@
     "build:ensotek-com-tr-backend": "bun run --cwd ensotek_com_tr/backend build",
     "dev:ensotek-com-tr": "bun run --cwd ensotek_com_tr/frontend dev",
     "build:ensotek-com-tr": "bun run --cwd ensotek_com_tr/frontend build"
+  },
+  "overrides": {
+    "@opentelemetry/core": "2.10.0",
+    "qs": "6.16.3",
+    "sharp": "0.35.6",
+    "uuid": "11.1.1",
+    "postcss": "8.5.35",
+    "ip-address": "10.7.8"
   }
 }

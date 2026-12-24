@@ -2,6 +2,7 @@
 // FILE: src/modules/review/validation.ts
 // =============================================================
 import { z } from "zod";
+import { patchOf } from "../_shared/patch-schema";
 import { LOCALES } from "../../core/i18n";
 
 /** :id param */
@@ -91,7 +92,7 @@ export const ReviewCreateSchema = z.object({
 // -------------------------------------------------------------
 // UPDATE PAYLOAD (partial)
 // -------------------------------------------------------------
-export const ReviewUpdateSchema = ReviewCreateSchema.partial();
+export const ReviewUpdateSchema = patchOf(ReviewCreateSchema);
 
 // -------------------------------------------------------------
 // REACTION PAYLOAD

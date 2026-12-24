@@ -59,7 +59,7 @@ const update = z.object({
   description: z.string().min(1).refine(value => Buffer.byteLength(value) <= 65535).optional(),
   meta_title: z.string().min(1).max(255).optional(),
   meta_description: z.string().min(1).max(500).optional(),
-  insert_image: z.object({ asset_id: z.string().uuid(), alt: z.string().trim().min(1).max(255),
+  insert_image: z.object({ asset_id: z.string().guid(), alt: z.string().trim().min(1).max(255),
     position: z.number().int().min(1).max(10001), cover: z.boolean() }).strict().optional(),
 }).strict().refine(value => value.description || value.meta_title || value.meta_description || value.insert_image);
 
