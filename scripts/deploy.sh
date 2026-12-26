@@ -3,7 +3,6 @@
 # Ortak paketler ve bağımlılıklar paylaşıldığı için dördü tek sürümdür. Derleme işçi bilgisayarda yapılır.
 #   DEPLOY_SERVER=<ssh adı> scripts/deploy.sh                 derler, sunucuda dener, geçer; sorun olursa kendisi geri döner
 #   DEPLOY_SERVER=<ssh adı> scripts/deploy.sh --yalniz-dene   derler ve yeni sürümü sunucuda yan portta dener, canlı değişmez
-#   DEPLOY_SERVER=<ssh adı> scripts/deploy.sh --geri          bir önceki sürüme döner
 # Yönetim ERP'dedir, site panelleri yayınlanmaz. Şema ve içerik verisi yayının parçası değildir.
 export LC_ALL=C
 set -euo pipefail
@@ -13,13 +12,12 @@ BASE=/var/www/Ensotek
 SITES=(ensotek_de ensotek_com_tr kompozit kuhlturm)
 WORKER="$ROOT/../lola-ajan-ofisi/ops/isci-is.mjs"
 MODE="${1:-yayin}"
-case "$MODE" in yayin|--yalniz-dene|--geri) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 2 ;; esac
+case "$MODE" in yayin|--yalniz-dene) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 2 ;; esac
 [[ "$SERVER" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || { echo "Geçersiz sunucu adı" >&2; exit 2; }
 remote() { ssh -o BatchMode=yes -o ServerAliveInterval=30 "$SERVER" "bash -s -- $*" < "$ROOT/scripts/vps-deploy.sh"; }
 gate() { "$ROOT/../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" "$SERVER" >/dev/null; }
 
 gate
-if [[ "$MODE" == --geri ]]; then remote geri; exit; fi
 
 # Yalnız temiz ve GitHub ile aynı main yayınlanır (K-004).
 revisions=()

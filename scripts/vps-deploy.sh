@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scripts/deploy.sh tarafından sunucuda çalıştırılır: dene | gecis <kök ve dört sitenin commit'i> | geri
+# scripts/deploy.sh tarafından sunucuda çalıştırılır: dene | gecis <kök ve dört sitenin commit'i>
 export LC_ALL=C
 set -euo pipefail
 export PATH="/usr/local/bin:$PATH"
@@ -171,8 +171,9 @@ gecis() {
   set -e
   if [[ $status != 0 ]]; then echo "Geçiş başarısız, önceki sürüme dönülüyor" >&2; geri; exit 1; fi
   for i in "${!REPOS[@]}"; do echo "${REPOS[$i]} ${*:i+1:1}"; done >REVISION
-  rm -rf -- /var/www/Ensotek/.yeni
+  # Yalnız canlı sürüm kalır; eskisine o commit yeniden yayınlanarak dönülür (K-007).
+  rm -rf -- /var/www/Ensotek/.yeni /var/www/Ensotek/.onceki
   echo "Yayınlandı"
 }
 
-case "${1:-}" in dene) dene ;; gecis) shift; gecis "$@" ;; geri) geri ;; *) echo "dene | gecis | geri" >&2; exit 2 ;; esac
+case "${1:-}" in dene) dene ;; gecis) shift; gecis "$@" ;; *) echo "dene | gecis" >&2; exit 2 ;; esac

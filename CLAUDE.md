@@ -38,7 +38,7 @@ Her site projesi ve `ERP/` kendi git reposudur ve **kendi veritabanına** sahipt
   - `/var/www/Ensotek/kuhlturm/{frontend,backend}` — PM2: `kuhlturm-frontend` / `-backend`
   - `/var/www/Ensotek/packages/` — ortak paketler
 - **Domainler:** ensotek.de, ensotek.com.tr, karbonkompozit.com.tr, kuhlturm.com (nginx reverse proxy)
-- **Yayın:** `DEPLOY_SERVER=vps-Ensotek scripts/deploy.sh`, dört siteyi GitHub `main`'inden birlikte yayınlar. Derleme işçi bilgisayarda yapılır, yeni sürüm sunucuda yan portta denenir, sorun olursa betik önceki sürüme döner. `--yalniz-dene` canlıya dokunmaz, `--geri` bir önceki sürüme döner.
+- **Yayın:** `DEPLOY_SERVER=vps-Ensotek scripts/deploy.sh`, dört siteyi GitHub `main`'inden birlikte yayınlar. Derleme işçi bilgisayarda yapılır, yeni sürüm sunucuda yan portta denenir, sorun olursa betik önceki sürüme döner. `--yalniz-dene` canlıya dokunmaz. Sunucuda yalnız canlı sürüm kalır; eskisine o commit yeniden yayınlanarak dönülür (K-007).
 - **Yönetim:** ERP'den yapılır. `admin_panel` kodu yalnız depoda durur, sunucuya gitmez.
 
 > **10 Eylül 2026:** Dört web projesinin canlı dizinleri poly-repo yapıdadır. Kühlturm API 8089, admin 3023, frontend 3025; bağımsız DB `kuhlturm_live`. Eski flat migration uyarısı geçersizdir. Ayrıntı: `kuhlturm/docs/runtime-isolation-2026-09-10.md`. ERP kapsamı bu web denetiminde yeniden doğrulanmamıştır.
