@@ -12,7 +12,8 @@
     "./endpoints": "./src/endpoints/api-endpoints.ts",
     "./i18n": "./src/i18n/index.ts",
     "./contact": "./src/lib/contact.ts",
-    "./product-faq": "./src/lib/product-faq.ts"
+    "./product-faq": "./src/lib/product-faq.ts",
+    "./seo-title": "./src/lib/seo-title.ts"
   },
   "devDependencies": {
     "typescript": "^5.8.0"
