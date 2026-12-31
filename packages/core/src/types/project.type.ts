@@ -60,6 +60,7 @@ export interface ProjectImage {
 }
 
 export interface ProjectListParams extends PaginationParams {
+  locale?: string;
   is_featured?: boolean;
   is_published?: boolean;
   category?: string;
