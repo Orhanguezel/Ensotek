@@ -5,11 +5,10 @@ import type { FastifyRequest, FastifyReply } from 'fastify';
 import { handleRouteError, normalizeLooseLocale } from '../_shared';
 
 import { buildLocaleFallbackChain, getAppLocalesMeta, getEffectiveDefaultLocale } from './service';
-import { rowToDto, repoGetAllByConditions, repoGetRowsByKey, repoGetFirstRowByFallback } from './repository';
+import { rowToDto, repoGetAllByConditions, repoGetRowsByKey } from './repository';
 import { isPublicSettingKey } from './settingPolicy';
 
 type LocaleRequest = FastifyRequest & { locale?: string | null };
-type SeoPageDto = { pageKey: string } & Record<string, unknown>;
 
 // GET /site_settings?locale=de&prefix=foo
 export async function listSiteSettings(req: FastifyRequest, reply: FastifyReply) {
@@ -104,65 +103,6 @@ export async function getDefaultLocalePublic(req: FastifyRequest, reply: Fastify
     return reply.send(def);
   } catch (e) {
     return handleRouteError(reply, req, e, 'get_default_locale');
-  }
-}
-
-// GET /site_settings/seo/:pageKey
-export async function getPageSeo(req: FastifyRequest, reply: FastifyReply) {
-  try {
-    const { pageKey } = req.params as { pageKey: string };
-    const query = (req.query || {}) as { locale?: string };
-
-    const requested = normalizeLooseLocale(query.locale) ?? normalizeLooseLocale((req as LocaleRequest).locale);
-    const fallbacks = await buildLocaleFallbackChain({ requested });
-
-    // seo_pages_{pageKey} anahtarını oku
-    const settingKey = `seo_pages_${pageKey}`;
-    const row = await repoGetFirstRowByFallback(settingKey, fallbacks);
-
-    if (!row) {
-      // seo_defaults fallback
-      const defaults = await repoGetFirstRowByFallback('seo_defaults', fallbacks);
-      if (defaults) return reply.send({ pageKey, ...(rowToDto(defaults).value as Record<string, unknown>), _fallback: true });
-      return reply.code(404).send({ error: { message: 'not_found' } });
-    }
-
-    return reply.send({ pageKey, ...(rowToDto(row).value as Record<string, unknown>) });
-  } catch (e) {
-    return handleRouteError(reply, req, e, 'get_page_seo');
-  }
-}
-
-// GET /site_settings/seo — tüm sayfa SEO ayarlarını döndür
-export async function listAllPageSeo(req: FastifyRequest, reply: FastifyReply) {
-  try {
-    const query = (req.query || {}) as { locale?: string };
-    const requested = normalizeLooseLocale(query.locale) ?? normalizeLooseLocale((req as LocaleRequest).locale);
-    const fallbacks = await buildLocaleFallbackChain({ requested });
-
-    const rows = await repoGetAllByConditions({ prefix: 'seo_pages_' });
-
-    const map = new Map<string, SeoPageDto>();
-    const uniqueKeys = Array.from(new Set(rows.map((r) => r.key)));
-
-    for (const k of uniqueKeys) {
-      const cands = rows.filter((r) => r.key === k);
-      const byLocale = new Map(cands.map((r) => [r.locale, r]));
-
-      for (const l of fallbacks) {
-        const r = byLocale.get(l);
-        if (r) {
-          const pageKey = k.replace('seo_pages_', '');
-          const val = rowToDto(r).value;
-          map.set(pageKey, { pageKey, ...(val as Record<string, unknown>) });
-          break;
-        }
-      }
-    }
-
-    return reply.send(Array.from(map.values()));
-  } catch (e) {
-    return handleRouteError(reply, req, e, 'list_page_seo');
   }
 }
 
