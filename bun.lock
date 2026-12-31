@@ -100,6 +100,7 @@
       "name": "ensotek-com-tr-frontend",
       "version": "0.1.0",
       "dependencies": {
+        "@ensotek/core": "workspace:*",
         "@hookform/resolvers": "^5.2.2",
         "@next/third-parties": "16.1.6",
         "@radix-ui/react-dialog": "^1.1.15",
