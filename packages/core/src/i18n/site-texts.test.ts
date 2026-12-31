@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { experienceYears } from '../lib/company';
 import { applySiteTexts, withSiteTexts } from './site-texts';
 
 const messages = { nav: { home: 'Start', count: '{n} Teile' }, days: ['Mo', 'Di'] };
@@ -21,4 +22,9 @@ test('başka dilin kaydı ve erişilemeyen site standart metni değiştirmez', a
   expect(await load([{ ...row, locale: 'tr' }])).toBe(messages);
   expect(await load([row], false)).toBe(messages);
   expect(await withSiteTexts(messages, 'http://api', 'de', async () => { throw new Error('kapalı'); })).toBe(messages);
+});
+
+test('deneyim yılı işareti site kapalıyken de hesaplanır', async () => {
+  const text = await withSiteTexts({ about: '{{experience_years}}+ yıl' }, 'http://api', 'tr', async () => { throw new Error('kapalı'); });
+  expect(text.about).toBe(`${experienceYears()}+ yıl`);
 });

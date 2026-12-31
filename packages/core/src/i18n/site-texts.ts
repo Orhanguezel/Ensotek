@@ -1,3 +1,5 @@
+import { fillCompanyYears } from '../lib/company';
+
 type AbstractMessages = Record<string, unknown>;
 
 const SETTING = 'site_texts';
@@ -24,8 +26,8 @@ export function applySiteTexts<T extends AbstractMessages>(messages: T, texts: u
 }
 
 /** Site metinleri okunamazsa sayfa standart metinlerle açılır. */
-export async function withSiteTexts<T extends AbstractMessages>(
-  messages: T, apiBaseUrl: string, locale: string, fetcher: Fetcher = fetch,
+async function loadSiteTexts<T extends AbstractMessages>(
+  messages: T, apiBaseUrl: string, locale: string, fetcher: Fetcher,
 ): Promise<T> {
   try {
     const url = `${apiBaseUrl.replace(/\/+$/, '')}/site_settings?key_in=${SETTING}&locale=${encodeURIComponent(locale)}`;
@@ -39,4 +41,13 @@ export async function withSiteTexts<T extends AbstractMessages>(
   } catch {
     return messages;
   }
+}
+
+/** Standart ve ERP'de yazılan metinler, içlerindeki deneyim yılı hesaplanmış olarak. */
+export async function withSiteTexts<T extends AbstractMessages>(
+  messages: T, apiBaseUrl: string, locale: string, fetcher: Fetcher = fetch,
+): Promise<T> {
+  const texts = await loadSiteTexts(messages, apiBaseUrl, locale, fetcher);
+  const raw = JSON.stringify(texts), filled = fillCompanyYears(raw);
+  return filled === raw ? texts : JSON.parse(filled) as T;
 }

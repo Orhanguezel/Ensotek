@@ -100,6 +100,7 @@
     "./integrations/*": "./integrations/*.ts"
   },
   "dependencies": {
+    "@ensotek/core": "workspace:*",
     "@fastify/cookie": "^11.0.0",
     "@fastify/cors": "^11.0.0",
     "@fastify/jwt": "^10.0.0",
