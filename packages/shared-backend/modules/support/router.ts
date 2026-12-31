@@ -5,7 +5,7 @@ import { createTicket, getTicketMessages, listFaqs, myTickets, postTicketMessage
 export async function registerSupport(app: FastifyInstance) {
   const B = '/support';
   app.get(`${B}/faqs`, listFaqs);
-  app.post(`${B}/tickets`, createTicket);
+  app.post(`${B}/tickets`, { config: { rateLimit: { max: 5, timeWindow: '1 minute' } } }, createTicket);
   app.get(`${B}/tickets/my`, { onRequest: [requireAuth] }, myTickets);
   app.get(`${B}/tickets/:id/messages`, { onRequest: [requireAuth] }, getTicketMessages);
   app.post(`${B}/tickets/:id/messages`, { onRequest: [requireAuth] }, postTicketMessage);

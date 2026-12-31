@@ -16,5 +16,5 @@ export async function registerLibrary(app: FastifyInstance) {
   app.get(`${B}/by-slug/:slug`, { config: { public: true } }, getLibraryBySlugPublic);
   app.get(`${B}/:id/images`, { config: { public: true } }, listLibraryImagesPublic);
   app.get(`${B}/:id/files`, { config: { public: true } }, listLibraryFilesPublic);
-  app.post(`${B}/:id/track-download`, { config: { public: true } }, trackLibraryDownload);
+  app.post(`${B}/:id/track-download`, { config: { public: true, rateLimit: { max: 30, timeWindow: '1 minute' } } }, trackLibraryDownload);
 }
