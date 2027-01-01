@@ -11,6 +11,7 @@ import {
   isLocaleMap,
   normalizeLooseLocale,
 } from './admin-locale';
+import { resolveSettingWriteLocales } from '../settingPolicy';
 import { repoDeleteByKey, repoDeleteMany, repoListSettings } from '../admin.repository';
 import type { JsonLike } from '../../_shared';
 import type { SiteSettingBulkUpsertInput, SiteSettingUpsertInput } from '../validation';
@@ -59,20 +60,8 @@ export function hasAdminSettingValue(body: Partial<{ value: JsonLike }>): body i
 }
 
 export async function updateAdminSiteSetting(key: string, value: JsonLike, locale?: string | null) {
-  const normalizedLocale = normalizeLooseLocale(locale);
-
-  if (normalizedLocale === '*') {
-    await repoUpsertOne(key, '*', value);
-    return;
-  }
-
-  const appLocales = await getAdminAppLocales();
-  if (normalizedLocale && appLocales.includes(normalizedLocale)) {
-    await repoUpsertOne(key, normalizedLocale, value);
-    return;
-  }
-
-  await repoUpsertAllLocales(key, value, appLocales);
+  const locales = resolveSettingWriteLocales(key, locale, await getAdminAppLocales());
+  await repoUpsertAllLocales(key, value, locales);
 }
 
 export async function bulkUpsertAdminSiteSettings(input: SiteSettingBulkUpsertInput) {

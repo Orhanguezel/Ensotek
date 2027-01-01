@@ -4,7 +4,9 @@
 // SEO strict validation uses seo.validation.ts (single source)
 // =============================================================
 
+import { ZodError } from 'zod';
 import type { JsonLike } from '../_shared';
+import { normalizeLooseLocale } from '../_shared/locale';
 import { STRICT_SEO_KEYS, validateSeoSettingValue, assertSeoLocaleRule } from './seo.validation';
 
 /**
@@ -107,6 +109,21 @@ export function coerceLocaleByKey(key: string, locale: string | null): string | 
   }
 
   return locale;
+}
+
+/** Tek ayarın hangi dil kayıtlarına yazılacağı; etkin olmayan dil başka dile yazılmaz, reddedilir. */
+export function resolveSettingWriteLocales(
+  key: string,
+  requested: string | null | undefined,
+  appLocales: string[],
+): string[] {
+  const locale = normalizeLooseLocale(requested);
+  if (!locale) return appLocales;
+  if (locale === '*' || coerceLocaleByKey(key, locale) === '*') return ['*'];
+  if (appLocales.includes(locale)) return [locale];
+  throw new ZodError([
+    { code: 'custom', path: ['locale'], message: `unsupported_locale: ${locale} (${appLocales.join(', ')})` },
+  ]);
 }
 
 /* ── Public görünürlük politikası ─────────────────────────────────────────────
