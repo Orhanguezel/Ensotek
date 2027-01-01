@@ -32,7 +32,7 @@ export function getLeadAttribution(): Attribution | undefined {
   return value;
 }
 export function clearLeadAttribution() { try { sessionStorage.removeItem(ATTR_KEY); } catch { /* Optional storage. */ } }
-export function emitLeadEvent(name: 'generate_lead' | 'click_phone' | 'click_whatsapp' | 'click_email' | 'file_download', params: Record<string, string> = {}, transactionId?: string) {
+export function emitLeadEvent(name: 'generate_lead' | 'click_phone' | 'click_whatsapp' | 'click_email' | 'file_download' | 'catalog_request' | 'datasheet_request', params: Record<string, string> = {}, transactionId?: string) {
   if (!context || typeof window === 'undefined') return;
   const target = window as Window & { dataLayer?: unknown[] };
   target.dataLayer ??= [];
@@ -42,6 +42,13 @@ export function emitLeadEvent(name: 'generate_lead' | 'click_phone' | 'click_wha
   if (destination && /^AW-\d+\/[A-Za-z0-9_-]+$/.test(destination)) {
     gtag('event', 'conversion', { send_to: destination, ...(transactionId ? { transaction_id: transactionId } : {}) });
   }
+}
+export function trackResourceRequest(name: 'catalog_request' | 'datasheet_request', id: string) {
+  if (!context || !id.trim()) return;
+  const key = name + ':' + id;
+  if (sent.has(key)) return;
+  sent.add(key);
+  emitLeadEvent(name);
 }
 function formKind(url: string) { return /\/(contacts|offers)\/?(?:\?|$)/.exec(url)?.[1] as 'contacts' | 'offers' | undefined; }
 export function withLeadAttribution(url: string, body: any) {
