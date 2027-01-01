@@ -67,7 +67,7 @@ export function ConsentGate({ children, locale = 'en', advertising = false }: { 
   }
   return <>
     {choice === 'granted' ? children : null}
-    {visible && <section role="dialog" aria-modal="false" aria-label={t.title} style={{ position: 'fixed', bottom: 8, left: 8, right: 8, zIndex: 10000, maxWidth: 620, padding: 20, background: '#fff', color: '#172033', border: '1px solid #64748b', borderRadius: 8, boxShadow: '0 4px 24px #0003' }}>
+    {visible && <section data-consent-banner role="dialog" aria-modal="false" aria-label={t.title} style={{ position: 'fixed', bottom: 8, left: 8, right: 8, zIndex: 10000, maxWidth: 620, padding: 20, background: '#fff', color: '#172033', border: '1px solid #64748b', borderRadius: 8, boxShadow: '0 4px 24px #0003' }}>
       <strong>{t.title}</strong><p style={{ margin: '10px 0', fontSize: 14 }}>{t.text}{advertising ? (locale === 'tr' ? ' Reklam ölçümüne ayrıca izin verirseniz hangi reklamların talep oluşturduğunu ölçebiliriz.' : locale === 'de' ? ' Optional können Sie auch der Messung von Werbeanfragen zustimmen.' : ' You can separately allow measurement of enquiries from advertising.') : ''}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
         <button type="button" onClick={() => choose('denied')} style={{ padding: '12px 18px', border: '1px solid #172033', borderRadius: 6 }}>{t.reject}</button>
