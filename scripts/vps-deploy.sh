@@ -145,7 +145,7 @@ uygula() {
 
 gecis() {
   [[ $# -eq 5 && -d "$NEW/node_modules" ]] || { echo "Önce dene çalışmalı" >&2; exit 2; }
-  local i site images status
+  local i site images served status
   for i in "${!REPOS[@]}"; do
     [[ -z "$(git -C "${REPOS[$i]}" status --porcelain --untracked-files=no)" ]] || { echo "${REPOS[$i]}: sunucuda elle değişiklik var" >&2; exit 1; }
     git -C "${REPOS[$i]}" fetch -q origin main
@@ -154,6 +154,9 @@ gecis() {
   # Açık sayfaların eski parçaları ve hazır görseller yeni sürümde de bulunur; Nginx statik dosyaları okuyabilir.
   for site in "${REPOS[@]:1}"; do
     rsync -a --ignore-existing "$site/frontend/.next/static/" "$NEW/$site/frontend/.next/static/"
+    # Bağımsız paketle çalışan site parçaları kendi kopyasından sunar; eskiler orada da olmalı.
+    served="$NEW/$site/frontend/.next/standalone/$site/frontend/.next/static"
+    if [[ -d "$served" ]]; then rsync -a --ignore-existing "$NEW/$site/frontend/.next/static/" "$served/"; fi
     images="$site/frontend/.next/standalone/$site/frontend/.next/cache/images"
     [[ "$site" != ensotek_com_tr ]] || images="$site/frontend/.next/cache/images"
     if [[ -d "$images" ]]; then mkdir -p "$NEW/$images"; rsync -a "$images/" "$NEW/$images/"; fi
